@@ -11,13 +11,16 @@ namespace KitchenExpanded.Core;
 /// </summary>
 public static class Uninstall
 {
-    /// <summary>The Large Stove package a stove package becomes, or null for any other item.</summary>
+    /// <summary>
+    /// The Large Stove package a stove package becomes, or null for any other item. A coloured package becomes the Large
+    /// Stove package of the same colour.
+    /// </summary>
     public static int? StockItem(int itemId, IReadOnlyList<StoveKind> kinds)
     {
         for (var i = 0; i < kinds.Count; i++)
             if (kinds[i].Ids.Item == itemId) return kinds[i].Stock.Item;
 
-        return null;
+        return Dyes.OfPackage(itemId, kinds) is var (_, dye) ? Dyes.StockIds(dye).Item : null;
     }
 
     /// <summary>The Large Stove a stove's furniture id becomes, or null for any other furniture.</summary>

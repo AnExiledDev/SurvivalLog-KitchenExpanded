@@ -8,6 +8,9 @@ public static class Texts
     /// <summary>A stove's package. {0} is the stove's name.</summary>
     public static readonly Phrase Package = new("{0} Package", "{0}包裹");
 
+    /// <summary>A coloured package. {0} is the dye's colour, {1} the stove's name.</summary>
+    public static readonly Phrase DyedPackage = new("{0} {1} Package", "{0}{1}包裹");
+
     // The unpack lines of a package. {0} is the package's name.
     public static readonly Phrase Unpack = new("Unpack {0}", "拆封 {0}");
     public static readonly Phrase Unpacking = new("Unpacking {0}...", "拆封 {0}中…");
@@ -19,6 +22,19 @@ public static class Texts
         public static readonly Phrase Description = new(
             "A big restaurant stove with two ovens, a griddle and a hood. Holds more ingredients, cooks faster and can make several dishes at once.",
             "餐馆后厨用的大灶台，带两个烤箱、一块铁板和抽油烟机。能放更多食材，做饭更快，还能一次做好几道菜。");
+    }
+
+    /// <summary>The game's eight dye colours, as its coloured packages name them.</summary>
+    public static class DyeColours
+    {
+        public static readonly Phrase SageGreen = new("Sage Green", "鼠尾草绿");
+        public static readonly Phrase Terracotta = new("Terracotta", "陶土橙");
+        public static readonly Phrase CreamYellow = new("Cream Yellow", "奶油黄");
+        public static readonly Phrase DuskBlue = new("Dusk Blue", "暮蓝");
+        public static readonly Phrase CherryBlossom = new("Cherry Blossom", "樱花粉");
+        public static readonly Phrase OatWhite = new("Oat White", "燕麦白");
+        public static readonly Phrase MistPurple = new("Mist Purple", "雾紫");
+        public static readonly Phrase OchreRed = new("Ochre Red", "赭红");
     }
 
     /// <summary>Why a list of item id:count pairs cannot be read. Each fills a slot in a line below.</summary>
@@ -49,6 +65,10 @@ public static class Texts
 
         /// <summary>{0} is the item id.</summary>
         public static readonly Phrase NoSuchItem = new("The game has no item {0}, so the stove keeps its default materials.", "游戏里没有物品 {0}，这台灶会改用默认材料。");
+
+        public static readonly Phrase Dye = new(
+            "A dye cannot be one of the materials: picking a color adds one when crafting, so the stove keeps its default materials.",
+            "染料不能作为材料：制作时选颜色会自动加上一份。这台灶会改用默认材料。");
 
         /// <summary>{0} is what the other recipe makes.</summary>
         public static readonly Phrase RecipeUses = new(

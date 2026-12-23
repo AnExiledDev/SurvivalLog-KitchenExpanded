@@ -1,5 +1,5 @@
 Name: Kitchen Expanded
-Summary: Adds the Professional Stove, a restaurant stove that holds 10 ingredients, cooks faster than any other stove and makes two different dishes at once, even before Cooking level 3. Craft it, or buy it in furniture shops before the disaster. Speed, ingredients, dishes, fuel, materials and price are settings, and one setting makes the mod safe to remove.
+Summary: Adds the Professional Stove, a restaurant stove that holds 10 ingredients, cooks faster than any other stove and makes two different dishes at once, even before Cooking level 3. Flames, steam and the hood fan move while it cooks. Dye it in 8 colors. Craft it, or buy it in shops before the disaster. The numbers are settings, and one makes removal safe.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
@@ -12,6 +12,8 @@ Kitchen Expanded adds the Professional Stove to Survival Log, a big stove from a
 [*][b]Faster cooking[/b]: faster than any other stove in the game.[/*]
 [*][b]Two dishes at once[/b]: the game only lets you make several dishes in one pot from Cooking level 3. This stove makes two before that. From level 3 it makes as many as its ingredients allow.[/*]
 [*][b]Dishes cook at the same time[/b]: a pot with several dishes takes as long as the slowest one. On the game's stoves, the time of every dish is added up.[/*]
+[*][b]It moves while it cooks[/b]: the burners light, the pots steam, the lids rattle and the hood fan spins. A second dish lights up the other half of the stove. A timer on the stove shows the time left, and it blinks green when the food is done.[/*]
+[*][b]Dye it[/b]: craft it in any of the game's 8 colors, or dye it later like other furniture. The color goes on the painted panels.[/*]
 [*][b]Craft or buy[/b]: the recipe shows at the workbench once you reach its Production level. Before the disaster, the furniture shops that sell the Large Stove sell this one too.[/*]
 [*][b]Settings[/b]: you set how many ingredients it holds, its speed, quality bonus and fuel use, how many dishes it makes, its materials, what it gives back when taken down, Production level, shop price and shop stock. Change them on the Mod Manager's Mods screen or in the config file.[/*]
 [*][b]Safe to remove[/b]: the game saves the stove as a Large Stove, so a save still loads without the mod. Before you remove it, turn on the UninstallPrep setting and load your save. The stove's packages in bags and storage become Large Stove Packages, so nothing is lost. Then save, quit and delete KitchenExpanded.dll.[/*]
@@ -68,6 +70,8 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-KitchenEx
 [*][b]做饭更快[/b]：比游戏里其他灶台都快。[/*]
 [*][b]一次做两道菜[/b]：游戏要到烹饪等级 3 才能一锅做多道菜，这台灶在那之前就能做两道。到 3 级后，食材够做几道就做几道。[/*]
 [*][b]几道菜同时烹饪[/b]：一锅多道菜时，总时间等于最慢的那道。游戏里的灶台会把每道菜的时间加起来。[/*]
+[*][b]做饭时会动[/b]：炉火点燃，锅里冒蒸汽，锅盖抖动，排风扇转起来。做第二道菜时，另一半灶台也会亮。灶台上的计时器显示剩余时间，做好后闪绿光。[/*]
+[*][b]可以染色[/b]：制作时可选游戏的 8 种颜色，之后也能像其他家具一样染色。颜色上在喷漆面板上。[/*]
 [*][b]制作或购买[/b]：达到对应的生产等级后，配方就会出现在工作台。灾难前，卖大型燃气灶的家具店也会卖它。[/*]
 [*][b]设置[/b]：食材数量、烹饪速度、品质加成、燃料消耗、一次做几道菜、材料、拆除返还、生产等级、商店价格和库存都由你决定。可以在 Mod Manager 的「模组」界面改，也可以改配置文件。[/*]
 [*][b]可以放心移除[/b]：游戏会把商用灶台存成大型燃气灶，所以移除本模组后存档仍能读取。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的商用灶台包裹会变成大型燃气灶包裹，不会丢失。然后存档、退出，再删除 KitchenExpanded.dll。[/*]

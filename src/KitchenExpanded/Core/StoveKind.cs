@@ -45,11 +45,20 @@ public sealed record StoveKind
     /// <summary>The Large Stove: the rows ours are copied from, and the ids a save writes in place of ours.</summary>
     public RowIds Stock => StoveRows.LargeGas;
 
-    /// <summary>The prefab the furniture row names.</summary>
+    /// <summary>The prefab the furniture row names. The game has none by this name; the mod hands it the stove's own model.</summary>
     public string ResName { get; init; } = "";
 
+    /// <summary>The model inside the DLL.</summary>
+    public string ModelFile { get; init; } = "";
+
+    /// <summary>The icon inside the DLL, and its file name where the web UI looks for it.</summary>
+    public string IconFile { get; init; } = "";
+
+    /// <summary>The icon's mask inside the DLL: white where the stove takes a dye.</summary>
+    public string IconMaskFile => IconFile.Replace(".png", "_Mask.png");
+
     /// <summary>Where the web UI finds the icon, written the way the game writes its own (from a page two folders below WebUI).</summary>
-    public string WebIcon { get; init; } = "";
+    public string WebIcon => "../../" + StoveRows.WebIconFolder + "/" + IconFile;
 
     /// <summary>What the save's name field starts with while this stove is saved as a Large Stove.</summary>
     public string SaveMarker => $"{SaveTwin.MarkerStart}.{Part}:";

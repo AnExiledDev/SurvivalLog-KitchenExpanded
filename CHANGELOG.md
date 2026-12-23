@@ -5,3 +5,5 @@
 - First version, made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.33.0 or newer.
 - Adds the Professional Stove, which holds 10 ingredients and cooks faster than any other stove.
 - The Professional Stove can make two different dishes at once before Cooking level 3.
+- The Professional Stove has its own model. Its flames, steam, lids, lights and hood fan move while it cooks, and a timer on it shows the time left.
+- You can craft the Professional Stove in any of the game's 8 colors, or dye it later.

@@ -49,11 +49,25 @@ public sealed class Plugin : BasePlugin
         TableWakes.Apply(hooks);
         ShopStock.Apply(hooks);
         CookingPatches.Apply(hooks);
+        StoveModel.Apply(hooks, message => Log.LogInfo(message));
+        StoveRigs.Apply(hooks, message => Log.LogError(message));
 
         StoveTicker.Log = message => Log.LogError(message);
         UninstallPrep.Log = message => Log.LogInfo(message);
+
+        var iconPlaced = false;
+
         StoveTicker.Check = now =>
         {
+            // The icons' folder is only known once the game runs.
+            if (!iconPlaced)
+            {
+                iconPlaced = true;
+                StoveIcon.Place();
+            }
+
+            StoveIcon.Report(message => Log.LogInfo(message));
+            StoveRigs.Animate();
             tables.Tick(now);
             UninstallPrep.Tick(now);
         };

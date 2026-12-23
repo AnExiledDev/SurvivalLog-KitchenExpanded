@@ -2,7 +2,7 @@
 
 Adds the Professional Stove to Survival Log, a big stove from a restaurant kitchen. It holds 10 ingredients, cooks faster than any other stove, and makes two different dishes at once from the first day.
 
-It goes where a Large Stove goes and burns the same fuel.
+It goes where a Large Stove goes and burns the same fuel. It has its own model and icon. You can craft it in any of the game's 8 colors, or dye it later like other furniture. The color goes on the painted panels, and the steel stays steel.
 
 ## What it does
 
@@ -17,6 +17,14 @@ These are the default settings, and you can change every number for the Professi
 - **Several dishes at once**: the game only lets you make several dishes in one pot from Cooking level 3. The Professional Stove makes up to 2 before that. From level 3 it makes as many as its ingredients allow, like any other stove.
 - **They cook at the same time**: a pot with several dishes takes as long as the slowest dish. On the game's stoves, the time of every dish is added up.
 - Large foods can fill the pot before you reach 10.
+
+## What you see while it cooks
+
+- The burners light, the pots steam, the lids rattle, and the hood fan spins. The ovens and the hood light up too.
+- One dish uses the left side of the stove. With two or more, the right side lights up as well and the fan spins faster.
+- The timer on the stove counts down the cooking time in hours and minutes. It shows the same time as the bar over the stove.
+- When the food is done, the timer and the light on the hood blink green until you take it.
+- When cooking stops, the flames go out and the fan slows to a stop.
 
 ## Getting it
 

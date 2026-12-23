@@ -51,6 +51,8 @@ internal sealed class StoveTables
 
         if (config == null || text == null) return;
 
+        var isDyeableStale = KeepDyeable(config);
+
         var tables = new Tables(config);
 
         if (!tables.HasRows) return;
@@ -62,7 +64,7 @@ internal sealed class StoveTables
         // A pass that finds everything as it left it is done until the next wake.
         if (ReferenceEquals(settings, _appliedSettings) && _seen.AsSpan().SequenceEqual(_applied))
         {
-            _gate.Done();
+            if (!isDyeableStale) _gate.Done();
 
             return;
         }
@@ -90,7 +92,8 @@ internal sealed class StoveTables
         _ours = new HashSet<IntPtr>();
 
         foreach (var kind in StoveRows.All)
-        foreach (var (table, id) in RowsOf(kind.Ids))
+        foreach (var ids in Dyes.All.Select(dye => Dyes.Ids(kind.Ids, dye)).Prepend(kind.Ids))
+        foreach (var (table, id) in RowsOf(ids))
             views[table].Keep(id, before, _ours);
 
         var skippedKinds = new List<StoveKind>();
@@ -130,6 +133,7 @@ internal sealed class StoveTables
 
             foreach (var reason in refused) _log($"{kind.Name} field not set: {reason}");
 
+            WriteDyed(kind, materials, views, recipes, text);
             written.Add((kind, wanted, materials));
         }
 
@@ -141,6 +145,8 @@ internal sealed class StoveTables
         // when this one is empty.
         config.InitProductionListMap();
         config._furnitureToPackageItems = null;
+        // The coloured recipe lookups rebuild themselves when this is empty.
+        config._dyedRecipeToBase = null;
 
         Step("shop lists", () => AddToShops(tables.Shops, written.Select(done => (done.Kind, done.Settings.ShopStock)).ToList()));
         ShopStock.Restock(written.Select(done => (done.Kind.Ids.Furniture, done.Settings.ShopStock)).ToList());
@@ -151,6 +157,69 @@ internal sealed class StoveTables
 
             _log($"{kind.Name} added: item {ids.Item}, furniture {ids.Furniture}, recipe {ids.Recipe}, cook row {ids.Cook}; holds {wanted.MaxIngredients}, speed {wanted.CookSpeed}, quality {wanted.QualityBonus}, fuel {wanted.FuelUse}, {wanted.Dishes} dishes before the Cooking level for several{(wanted.SideBySide ? ", side by side" : "")}, Production level {wanted.CraftLevel}, materials {MaterialText(materials)}, price {wanted.ShopPrice}, stock {wanted.ShopStock}");
         }
+    }
+
+    /// <summary>
+    /// Writes a stove's coloured packages, one for each dye whose Large Stove rows are there to copy. A dye that cannot
+    /// be written is left out and the others still are: the plain stove works without them.
+    /// </summary>
+    private void WriteDyed(StoveKind kind, int[] materials, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, GameText text)
+    {
+        var skipped = new List<string>();
+
+        foreach (var dye in Dyes.All)
+        {
+            var plan = new StovePlan(Dyes.Rows(kind, dye, materials), Dyes.Lines(kind, dye));
+            var problems = StoveRows.Problems(plan, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list));
+
+            if (problems.Count > 0)
+            {
+                skipped.Add($"{dye.Name.En} ({string.Join("; ", problems)})");
+
+                continue;
+            }
+
+            WriteLines(text, plan.Lines);
+
+            foreach (var row in plan.Rows)
+            foreach (var reason in views[row.Table].Write(row, _ours))
+                _log($"{dye.Name.En} {kind.Name} field not set: {reason}");
+        }
+
+        if (skipped.Count > 0) _log($"the {kind.Name} cannot be crafted in these colours: {string.Join(", ", skipped)}");
+    }
+
+    /// <summary>
+    /// Puts the stoves' prefab names on the game's list of furniture that can be dyed, which it loads once a run starts,
+    /// when the Large Stove is on it, and makes the game rebuild its lookup from it. Returns whether it had to fix the
+    /// lists, so the next pass checks them again.
+    /// </summary>
+    private bool KeepDyeable(ConfigManager config)
+    {
+        var names = config._dyeableResNames;
+
+        if (names == null) return false;
+
+        var stale = false;
+
+        foreach (var kind in StoveRows.All)
+            if (names.Contains(StoveRows.LargeGasPrefab) && !names.Contains(kind.ResName)) stale |= names.Add(kind.ResName);
+
+        // A lookup built before our rows were written lacks them too.
+        var ids = config._dyeableFurnitureIds;
+        var furniture = config._Config_Furniture_Dict;
+
+        if (ids != null && furniture != null && config._dyeableSourceDict?.Pointer == furniture.Pointer)
+            foreach (var kind in StoveRows.All)
+                if (furniture.ContainsKey(kind.Ids.Furniture) && !ids.Contains(kind.Ids.Furniture)) stale = true;
+
+        if (!stale) return false;
+
+        // The game rebuilds its list of dyeable ids when this no longer points at the furniture table.
+        config._dyeableSourceDict = null;
+        _log("the stoves can be dyed like the Large Stove");
+
+        return true;
     }
 
     /// <summary>Lists each stove in the shops that sell the Large Stove, with its stock, or takes it off when its stock is 0.</summary>

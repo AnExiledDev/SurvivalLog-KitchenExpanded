@@ -53,8 +53,15 @@ public static class StoveRows
     /// <summary>The game's Large Stove.</summary>
     public static readonly RowIds LargeGas = new(Item: 14051, Furniture: 55000, Cook: 4, Recipe: 347, Action: 100014051, Effect: 100014051);
 
+    /// <summary>The Large Stove's prefab, which every model is built on.</summary>
     public const string LargeGasPrefab = "P_GasStoves_001_S1_M002";
-    public const string LargeGasIcon = "../../Res/Furniture/UI_Item_Icon_daxingranqizao.png";
+
+    // The Large Stove's coloured packages and recipes run one per dye from these (game 1.2.24806).
+    public const int LargeGasDyedItem = 14422;
+    public const int LargeGasDyedRecipe = 1321;
+
+    /// <summary>The mod's own folder of icons, below WebUI.</summary>
+    public const string WebIconFolder = "Res/Mods/KitchenExpanded";
 
     /// <summary>
     /// The Production levels a recipe can ask for. A new game starts at 1, and the game never hides a level 1 recipe, so
@@ -74,8 +81,9 @@ public static class StoveRows
         Description = Texts.Professional.Description,
         Part = "Professional",
         Ids = new RowIds(Item: 980001, Furniture: 980001, Cook: 980, Recipe: 98001, Action: 100980001, Effect: 100980001),
-        ResName = LargeGasPrefab,
-        WebIcon = LargeGasIcon,
+        ResName = "P_KitchenExpanded_ProfessionalStove",
+        ModelFile = "ProfessionalStove.glb",
+        IconFile = "UI_Item_Icon_ProfessionalStove.png",
         // The Large Stove holds 5, cooks at 1.2, adds 5 to quality and burns 0.45.
         Defaults = new StoveSettings(
             MaxIngredients: 10,
@@ -94,6 +102,15 @@ public static class StoveRows
 
     /// <summary>The stove that cooks by this cook row, or null for any other stove.</summary>
     public static StoveKind? OfCookRow(int cook) => All.FirstOrDefault(kind => kind.Ids.Cook == cook);
+
+    /// <summary>The stove placed as this furniture, or null for any other. Asked for every piece of furniture, so it makes nothing.</summary>
+    public static StoveKind? OfFurniture(int furniture)
+    {
+        for (var i = 0; i < All.Count; i++)
+            if (All[i].Ids.Furniture == furniture) return All[i];
+
+        return null;
+    }
 
     /// <summary>The key the game files a recipe under: its materials, sorted.</summary>
     public static string MaterialKey(IEnumerable<int> materials) => string.Join(",", materials.OrderBy(id => id));

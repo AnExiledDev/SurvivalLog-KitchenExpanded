@@ -83,7 +83,8 @@ public static class MaterialList
 
     /// <summary>
     /// The materials to use: the player's, or the default when theirs cannot be used, with why. Theirs cannot be used
-    /// when the text cannot be read, names an item the game does not have, or matches another recipe's materials (a stock recipe's, or one <paramref name="taken"/>
+    /// when the text cannot be read, names an item the game does not have, holds a dye (each coloured recipe is these
+    /// materials plus its dye), or matches another recipe's materials (a stock recipe's, or one <paramref name="taken"/>
     /// by another stove), since the game files recipes by their materials and only one of two alike could be crafted.
     /// </summary>
     /// <param name="taken">Each other stove's materials, and whether they are its default, kept for it in case it falls back.</param>
@@ -106,6 +107,8 @@ public static class MaterialList
 
             return (standard, Problem($"recipe {other} already uses them", reason));
         }
+
+        if (materials.FirstOrDefault(Dyes.IsDye) is var dye and > 0) return (standard, Problem($"item {dye} is a dye, and picking a color adds one when crafting", Texts.MaterialsNotes.Dye.With()));
 
         var key = StoveRows.MaterialKey(materials);
 
