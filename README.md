@@ -1,0 +1,78 @@
+# Kitchen Expanded
+
+Adds the Professional Stove to Survival Log, a big stove from a restaurant kitchen. It holds 10 ingredients, cooks faster than any other stove, and makes two different dishes at once from the first day.
+
+It goes where a Large Stove goes and burns the same fuel.
+
+## What it does
+
+These are the default settings, and you can change every number for the Professional Stove.
+
+| Stove | Ingredients | Cooking speed | Quality bonus | Fuel use |
+| --- | --- | --- | --- | --- |
+| Fueled Stove | 4 | 1 | 0 | 0.45 |
+| Large Stove | 5 | 1.2 | 5 | 0.45 |
+| Professional Stove | 10 | 1.5 | 5 | 0.45 |
+
+- **Several dishes at once**: the game only lets you make several dishes in one pot from Cooking level 3. The Professional Stove makes up to 2 before that. From level 3 it makes as many as its ingredients allow, like any other stove.
+- **They cook at the same time**: a pot with several dishes takes as long as the slowest dish. On the game's stoves, the time of every dish is added up.
+- Large foods can fill the pot before you reach 10.
+
+## Getting it
+
+- **Craft it** at the workbench. The recipe shows once you reach Production level 4. It takes 6 Scrap Metal, 3 Fine Sheet Metal, 3 Wire, 2 Electronic Components and 2 Iron Rod.
+- **Buy it** before the disaster for 240, in the furniture shops that sell the Large Stove. Each shop has one.
+
+You can change all of this. Taking the stove down gives back about half of its materials by default.
+
+**Test buttons**: with Cheat Menu installed, its Mod tests tab gets two buttons. One lists the numbers the stove is using. The other unlocks the recipe right away.
+
+## Works with other mods
+
+- **Cooking Hub** works with the stove. Before Cooking level 3, its queue still cooks one dish at a time on it. To make two, put the ingredients in the pot yourself.
+- **Stacking** works with the stove too.
+
+## Settings
+
+Settings live in `BepInEx\config\com.dev.survivallog.kitchenexpanded.cfg`, created the first time the game starts with the mod. Change them in game on the Mod Manager's Mods screen, or edit the file while the game is closed. See [CONFIG.md](CONFIG.md) for every setting.
+
+## Save safety
+
+The game saves the Professional Stove as a Large Stove, and the mod turns it back when the save loads. Without the mod, your Professional Stoves become Large Stoves and the save still loads.
+
+## Uninstall
+
+A Professional Stove Package in a bag or in storage would be lost without the mod, so do this first:
+
+1. Turn on `UninstallPrep` (on the Mods screen, or in the config file while the game is closed).
+2. Load your save. Every Professional Stove Package, wherever it is, becomes a Large Stove Package, and the shops stop selling the stove. `BepInEx\LogOutput.log` says what was changed.
+3. Save the game. Do steps 2 and 3 for each save you want to keep, then quit.
+
+Then delete `KitchenExpanded.dll` from the `BepInEx\plugins` folder. To remove its settings too, also delete `com.dev.survivallog.kitchenexpanded.cfg` from `BepInEx\config`.
+
+## Requirements
+
+- Survival Log 1.2.24806.
+- BepInEx for Survival Log.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.33.0 or newer. Kitchen Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
+- Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. The stove's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.
+
+## Install
+
+1. Install the [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12) (if no other mods were installed before, start the game once so BepInEx finishes setup, then quit).
+2. Install Exiled's Toolkit. Download `ExiledToolkit-x.y.z.zip` from [its latest release](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit/releases/latest) or from [Nexus Mods](https://www.nexusmods.com/survivallog/mods/61), and extract it into the game folder (the folder with `SurvivalLog.exe`).
+3. Download `KitchenExpanded-x.y.z.zip` from the [latest release](https://github.com/AnExiledDev/SurvivalLog-KitchenExpanded/releases/latest) and extract it into the game folder too. It puts `KitchenExpanded.dll` in `BepInEx/plugins`.
+
+## Configuration
+
+See [CONFIG.md](CONFIG.md).
+
+## Feedback and bug reports
+
+Found a bug, have an idea, or something feels off? Come say hi in the [unofficial modding Discord for Survival Log](https://discord.gg/pDrQtqbZgb). When reporting a bug, attach `BepInEx\LogOutput.log`.
+
+To reach me directly, message `exiled.dev` on Discord. You can find me in the [unofficial modding Discord](https://discord.gg/pDrQtqbZgb) and the [official Survival Log Discord](https://discord.gg/MZGg4gQAUe). I'm also on X as [@AnExiledDev](https://x.com/AnExiledDev).
+
+## License
+
+MIT
