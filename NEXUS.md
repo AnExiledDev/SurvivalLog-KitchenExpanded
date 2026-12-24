@@ -1,5 +1,5 @@
 Name: Kitchen Expanded
-Summary: Adds the Professional Stove, a restaurant stove that holds 10 ingredients, cooks faster than any other stove and makes two different dishes at once, even before Cooking level 3. Flames, steam and the hood fan move while it cooks. Dye it in 8 colors. Craft it, or buy it in shops before the disaster. The numbers are settings, and one makes removal safe.
+Summary: Adds the Professional Stove, a restaurant stove that holds 10 ingredients, cooks faster than any other stove and makes two different dishes at once, even before Cooking level 3. Flames, steam and the fan move while it cooks. Dye it in 8 colors. Craft it, or buy it in shops before the disaster. The numbers are settings, and one makes removal safe.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]

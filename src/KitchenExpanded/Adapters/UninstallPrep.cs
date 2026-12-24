@@ -15,57 +15,82 @@ namespace KitchenExpanded.Adapters;
 /// player is in, the same in every other place the save holds, the shops' stock, and the pre-disaster purchase record.
 /// The stock setting is held at 0 meanwhile, so the shops stop listing the stoves. Nothing it changes is undone when
 /// the setting goes off again: the packages stay Large Stove Packages.
+/// It sweeps right before every save, in a prefix on BattleLogicWorld.SaveGame: every save of the run (a manual save,
+/// the day's autosave, quitting to the menu) goes through it before the live world is copied into the save. It also
+/// sweeps once when the setting is turned on and once after each load, so the player sees the change in game. The
+/// load is hooked in AgentManager.DeduplicateAgentSavesForLoad, which runs on every load and every trip. Both targets
+/// were checked in GameAssembly.dll: no relative jump or call in their first 14 bytes.
 /// </summary>
 internal static class UninstallPrep
 {
-    private const double LiveSeconds = 3;
-    private const double SavedSeconds = 30;
+    private const string IfMissed = "uninstall prep may miss stove packages; turn the setting on and save again before removing the mod";
 
     private static readonly HashSet<long> Touched = new();
     private static readonly List<KeyValuePair<int, int>> Records = new();
+    private static readonly SweepRequest Request = new();
 
     private static volatile bool _isOn;
-    private static double _nextLiveAt;
-    private static double _nextSavedAt;
-    private static IntPtr _sweptSave;
+    private static PatchKit? _hooks;
 
     internal static Action<string> Log = _ => { };
 
     public static bool IsOn => _isOn;
 
+    public static void Apply(PatchKit hooks)
+    {
+        _hooks = hooks;
+
+        hooks.Patch(typeof(UninstallPrep), typeof(BattleLogicWorld), "SaveGame", prefix: nameof(BeforeSave), consequence: IfMissed);
+        hooks.Patch(typeof(UninstallPrep), typeof(AgentManager), "DeduplicateAgentSavesForLoad", prefix: nameof(OnLoad), consequence: IfMissed);
+    }
+
     /// <summary>Turns the sweep on or off. Safe from any thread.</summary>
     public static void Set(bool isOn)
     {
         _isOn = isOn;
-        _sweptSave = IntPtr.Zero;
-        _nextLiveAt = 0;
-        _nextSavedAt = 0;
+
+        if (isOn) Request.Ask();
     }
 
-    public static void Tick(double now)
+    /// <summary>
+    /// Called every frame on the main thread. Returns at its first line unless a sweep was asked for, and runs the
+    /// sweep once a run is loaded.
+    /// </summary>
+    public static void Tick()
     {
-        if (!_isOn || now < _nextLiveAt) return;
-
-        _nextLiveAt = now + LiveSeconds;
+        if (!Request.IsAsked) return;
 
         var world = GameSingleton.Existing<BattleLogicWorld>();
-        var items = world?._ItemManager;
 
-        if (world == null || items == null) return;
+        if (!Request.Take(_isOn, world?._ItemManager != null) || world == null) return;
 
-        var packages = Packages(items);
+        Sweep(world, GameSingleton.Existing<GameSaveManager>()?._gameSave_k__BackingField?._CurSave_k__BackingField);
+    }
+
+    private static void OnLoad()
+    {
+        if (_isOn) Request.Ask();
+    }
+
+    private static void BeforeSave(BattleLogicWorld __instance, GameSaveData __0)
+    {
+        try
+        {
+            if (_isOn && __instance?._ItemManager != null) Sweep(__instance, __0?._CurSave_k__BackingField);
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("turning the stove packages into Large Stove Packages before the save", ex);
+        }
+    }
+
+    private static void Sweep(BattleLogicWorld world, SaveChildData? save)
+    {
+        var packages = Packages(world._ItemManager);
         var shops = ShopStock.RemoveStoves();
         var bought = Ledger(world._DataCollectionManager);
         var recipes = Recipes(world._ToolTableManager);
-        var saved = 0;
-        var save = GameSingleton.Existing<GameSaveManager>()?._gameSave_k__BackingField?._CurSave_k__BackingField;
-
-        if (save != null && (save.Pointer != _sweptSave || now >= _nextSavedAt))
-        {
-            _sweptSave = save.Pointer;
-            _nextSavedAt = now + SavedSeconds;
-            saved = Saved(save);
-        }
+        var saved = save == null ? 0 : Saved(save);
 
         if (packages + shops + bought + saved + recipes > 0)
             Log($"Uninstall prep: {packages} stove packages here and {saved} saved elsewhere turned into Large Stove Packages, {shops} shop entries removed, {bought} purchase records moved to the Large Stove, {recipes} stove recipes taken off the unlocked list. Save the game, then remove KitchenExpanded.dll.");

@@ -134,7 +134,11 @@ internal static class StoveRigs
         }
     }
 
-    /// <summary>Called every frame on the main thread. Returns at once when there is no stove, and passes over a cold one.</summary>
+    /// <summary>
+    /// Called every frame on the main thread. Returns at once when there is no stove, and passes over a cold one. The
+    /// fan, the glow and the timer move smoothly between the game's cooking events, and no game event fires per frame,
+    /// so this has to run each frame while a stove is in the world.
+    /// </summary>
     public static void Animate()
     {
         if (Rigs.Count == 0) return;
@@ -201,7 +205,8 @@ internal static class StoveRigs
 
         public StoveMotion Motion { get; } = new();
 
-        public bool IsGone => _body == null || _body.WasCollected;
+        // Unity's == null asks the game every frame; a zero cached pointer gives the same answer without the call.
+        public bool IsGone => _body is null || _body.WasCollected || _body.m_CachedPtr == IntPtr.Zero;
 
         private void OwnGlow(MeshRenderer renderer)
         {

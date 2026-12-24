@@ -43,7 +43,8 @@ internal sealed class StoveTables
 
     public void Tick(double now)
     {
-        // With a hook missing, every second counts as a wake.
+        // With a hook missing, every second counts as a wake, since nothing else says the tables changed. Otherwise
+        // this only retries while the tables are not loaded yet, and stops once a pass finds its rows in place.
         if (!_gate.IsDue(now, TableWakes.IsPolling ? (int)now : TableWakes.Count)) return;
 
         var config = GameSingleton.Existing<ConfigManager>();

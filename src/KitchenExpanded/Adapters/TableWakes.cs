@@ -7,8 +7,11 @@ namespace KitchenExpanded.Adapters;
 /// <summary>
 /// Wakes the table check when what it reads may have changed. ConfigManager.Initialize loads the tables and both
 /// languages, then calls InitTowerWaveRewardTiers as its very last step. The list of dyeable furniture is built in
-/// RebuildDyeableFurnitureIds. A setting change wakes the check too. If a hook cannot go in, the check wakes every
-/// second instead. Both targets were checked in GameAssembly.dll: no relative jump or call in their first 14 bytes.
+/// RebuildDyeableFurnitureIds. The English and Chinese text only loads once, but ConfigManager.BuildCommunityMergedMap
+/// makes a new text table for a translation pack when the player picks one, and the stoves' names have to go into it
+/// again. A setting change wakes the check too. If a hook cannot go in, the check wakes every second instead, since
+/// then nothing tells it the tables changed. All three targets were checked in GameAssembly.dll: no relative jump or
+/// call in their first 14 bytes.
 /// Never hook the MoveNext of an async method here: those are structs, the hook runs the game's code on a copy, and
 /// the game then loads its tables over and over.
 /// </summary>
@@ -30,6 +33,8 @@ internal static class TableWakes
         var isPlaced = hooks.Patch(typeof(TableWakes), typeof(ConfigManager), "InitTowerWaveRewardTiers", postfix: nameof(AfterLoad), consequence: consequence);
 
         isPlaced &= hooks.Patch(typeof(TableWakes), typeof(ConfigManager), "RebuildDyeableFurnitureIds", postfix: nameof(AfterLoad), consequence: consequence);
+
+        isPlaced &= hooks.Patch(typeof(TableWakes), typeof(ConfigManager), "BuildCommunityMergedMap", postfix: nameof(AfterLoad), consequence: consequence);
 
         if (!isPlaced) IsPolling = true;
     }

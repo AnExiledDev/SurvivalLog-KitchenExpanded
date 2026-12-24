@@ -5,7 +5,11 @@ using UnityEngine;
 
 namespace KitchenExpanded.Adapters;
 
-/// <summary>Hands each frame to the table check. Each distinct failure is logged once and never rethrown into the game.</summary>
+/// <summary>
+/// Hands each frame to the stoves' animation, which has to follow the game every frame, and to the checks that only
+/// run after a hook asked for them (the tables, uninstall prep), each of which returns at its first line otherwise.
+/// Each distinct failure is logged once and never rethrown into the game.
+/// </summary>
 public sealed class StoveTicker : MonoBehaviour
 {
     private const int MaxReportedFailures = 10;

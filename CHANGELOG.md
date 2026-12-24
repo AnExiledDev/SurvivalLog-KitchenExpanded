@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- If you pick a translation pack while the game is running, the stove's name and description now show in it without a restart.
+- `UninstallPrep` no longer checks your game every few seconds while it is on. It makes its changes when you load a save and again each time you save.
+
 ## 0.1.0
 
 - First version, made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.33.0 or newer.
