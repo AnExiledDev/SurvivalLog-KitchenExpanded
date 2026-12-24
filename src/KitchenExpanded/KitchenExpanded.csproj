@@ -51,4 +51,7 @@
     <AssemblyMetadata Include="ModManager.Changelog" Value="https://github.com/AnExiledDev/SurvivalLog-KitchenExpanded/blob/main/CHANGELOG.md" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="translations\*.json" LogicalName="KitchenExpanded.translations.%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

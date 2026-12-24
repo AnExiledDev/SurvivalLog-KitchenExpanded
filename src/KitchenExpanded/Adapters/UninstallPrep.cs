@@ -105,8 +105,8 @@ internal static class UninstallPrep
 
         var count = 0;
 
-        foreach (var kind in StoveRows.All)
-            while (unlocked.Remove(kind.Ids.Recipe)) count++;
+        foreach (var recipe in Uninstall.RecipesOf(StoveRows.All))
+            while (unlocked.Remove(recipe)) count++;
 
         return count;
     }

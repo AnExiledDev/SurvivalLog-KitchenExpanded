@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- `UninstallPrep` now also takes the recipes for the colored stoves off your unlocked list.
+
 ## 0.1.1
 
 - If you pick a translation pack while the game is running, the stove's name and description now show in it without a restart.

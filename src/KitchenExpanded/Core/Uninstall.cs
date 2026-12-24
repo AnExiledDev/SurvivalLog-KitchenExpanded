@@ -32,6 +32,17 @@ public static class Uninstall
         return null;
     }
 
+    /// <summary>Every recipe the stoves add: the plain one and one for each dye.</summary>
+    public static IEnumerable<int> RecipesOf(IReadOnlyList<StoveKind> kinds)
+    {
+        foreach (var kind in kinds)
+        {
+            yield return kind.Ids.Recipe;
+
+            foreach (var dye in Dyes.All) yield return Dyes.Ids(kind.Ids, dye).Recipe;
+        }
+    }
+
     /// <summary>
     /// The moves that turn the stoves in a purchase record into Large Stoves: take <c>Count</c> off
     /// <c>From</c> and add it to <c>To</c>. Records of anything else stay as they are.

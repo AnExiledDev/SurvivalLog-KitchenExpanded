@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "KitchenExpanded.Texts.Package": {
+      "en": "{0} Package",
+      "zh": "{0}包裹",
+      "text": "{0} 패키지"
+    },
+    "KitchenExpanded.Texts.DyedPackage": {
+      "en": "{0} {1} Package",
+      "zh": "{0}{1}包裹",
+      "text": "{0} {1} 패키지"
+    },
+    "KitchenExpanded.Texts.Unpack": {
+      "en": "Unpack {0}",
+      "zh": "拆封 {0}",
+      "text": "{0} 풀기"
+    },
+    "KitchenExpanded.Texts.Unpacking": {
+      "en": "Unpacking {0}...",
+      "zh": "拆封 {0}中…",
+      "text": "{0} 푸는 중..."
+    },
+    "KitchenExpanded.Texts.Professional.Name": {
+      "en": "Professional Stove",
+      "zh": "商用灶台",
+      "text": "업소용 화로"
+    },
+    "KitchenExpanded.Texts.Professional.Description": {
+      "en": "A big restaurant stove with two ovens, a griddle and a hood. Holds more ingredients, cooks faster and can make several dishes at once.",
+      "zh": "餐馆后厨用的大灶台，带两个烤箱、一块铁板和抽油烟机。能放更多食材，做饭更快，还能一次做好几道菜。",
+      "text": "오븐 두 개, 철판, 후드가 달린 커다란 식당용 화로입니다. 재료를 더 많이 넣을 수 있고, 더 빨리 요리하며, 여러 요리를 한 번에 만들 수 있습니다."
+    },
+    "KitchenExpanded.Texts.DyeColours.SageGreen": {
+      "en": "Sage Green",
+      "zh": "鼠尾草绿",
+      "text": "세이지 그린"
+    },
+    "KitchenExpanded.Texts.DyeColours.Terracotta": {
+      "en": "Terracotta",
+      "zh": "陶土橙",
+      "text": "테라코타"
+    },
+    "KitchenExpanded.Texts.DyeColours.CreamYellow": {
+      "en": "Cream Yellow",
+      "zh": "奶油黄",
+      "text": "크림 옐로"
+    },
+    "KitchenExpanded.Texts.DyeColours.DuskBlue": {
+      "en": "Dusk Blue",
+      "zh": "暮蓝",
+      "text": "더스크 블루"
+    },
+    "KitchenExpanded.Texts.DyeColours.CherryBlossom": {
+      "en": "Cherry Blossom",
+      "zh": "樱花粉",
+      "text": "벚꽃색"
+    },
+    "KitchenExpanded.Texts.DyeColours.OatWhite": {
+      "en": "Oat White",
+      "zh": "燕麦白",
+      "text": "오트 화이트"
+    },
+    "KitchenExpanded.Texts.DyeColours.MistPurple": {
+      "en": "Mist Purple",
+      "zh": "雾紫",
+      "text": "미스트 퍼플"
+    },
+    "KitchenExpanded.Texts.DyeColours.OchreRed": {
+      "en": "Ochre Red",
+      "zh": "赭红",
+      "text": "오커 레드"
+    },
+    "KitchenExpanded.Texts.ListProblems.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "목록에 재료가 없습니다"
+    },
+    "KitchenExpanded.Texts.ListProblems.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "'{0}'은(는) 아이템 id:개수 형식이 아닙니다"
+    },
+    "KitchenExpanded.Texts.ListProblems.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "'{0}'의 아이템 id는 0보다 크고 개수는 1부터 {1}까지여야 합니다"
+    },
+    "KitchenExpanded.Texts.ListProblems.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "아이템 {0}이(가) {1}개 들어 있어 최대 {2}개를 넘습니다"
+    },
+    "KitchenExpanded.Texts.ListProblems.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "재료 종류가 {0}가지라 레시피에 표시할 수 있는 {1}가지를 넘습니다"
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.Empty": {
+      "en": "The list is empty, so the stove keeps its default materials.",
+      "zh": "材料清单是空的，这台灶会改用默认材料。",
+      "text": "목록이 비어 있습니다. 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so the stove keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这台灶会改用默认材料。",
+      "text": "목록을 읽을 수 없습니다({0}). 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so the stove keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这台灶会改用默认材料。",
+      "text": "게임에 아이템 {0}이(가) 없습니다. 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.Dye": {
+      "en": "A dye cannot be one of the materials: picking a color adds one when crafting, so the stove keeps its default materials.",
+      "zh": "染料不能作为材料：制作时选颜色会自动加上一份。这台灶会改用默认材料。",
+      "text": "염료는 재료로 쓸 수 없습니다. 제작할 때 색을 고르면 염료가 하나 추가됩니다. 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.RecipeUses": {
+      "en": "The game's {0} recipe takes exactly these materials. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "游戏里{0}的配方用的正是这些材料。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "게임의 {0} 레시피가 정확히 이 재료를 씁니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.SomeRecipeUses": {
+      "en": "A recipe the game already has takes exactly these materials. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "游戏里已有配方用的正是这些材料。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "게임에 이미 있는 레시피가 정확히 이 재료를 씁니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.OtherDefault": {
+      "en": "These are the {0}'s default materials, which it keeps in case its own list cannot be used. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "这是{0}的默认材料，要留给它备用。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "이것은 {0}의 기본 재료입니다. 자체 목록을 쓸 수 없을 때를 위해 남겨 둡니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.OtherUses": {
+      "en": "The {0} already takes exactly these materials. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "{0}이(가) 이미 정확히 이 재료를 씁니다. 두 레시피가 같은 재료를 쓸 수 없습니다. 그래서 이 화로는 기본 재료를 그대로 씁니다."
+    },
+    "KitchenExpanded.Texts.ReturnsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so taking the stove down gives back its Return percent share.",
+      "zh": "这份清单无法读取（{0}），拆除时改按「Return percent」返还。",
+      "text": "목록을 읽을 수 없습니다({0}). 그래서 화로를 해체하면 Return percent 비율만큼 돌려줍니다."
+    },
+    "KitchenExpanded.Texts.ReturnsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so taking the stove down gives back its Return percent share.",
+      "zh": "游戏里没有物品 {0}，拆除时改按「Return percent」返还。",
+      "text": "게임에 아이템 {0}이(가) 없습니다. 그래서 화로를 해체하면 Return percent 비율만큼 돌려줍니다."
+    },
+    "KitchenExpanded.Texts.ReturnsNotes.Blank": {
+      "en": "Follows Return percent: {0}% of the materials.",
+      "zh": "按「Return percent」返还材料的 {0}%。",
+      "text": "Return percent를 따름: 재료의 {0}%."
+    },
+    "KitchenExpanded.about.Name": {
+      "en": "Kitchen Expanded",
+      "zh": "厨房扩展",
+      "text": "Kitchen Expanded"
+    },
+    "KitchenExpanded.about.Description": {
+      "en": "Adds a professional kitchen stove that holds more ingredients, cooks faster and makes several dishes at once.",
+      "zh": "新增一台商用灶台：能放更多食材，做饭更快，还能一次做好几道菜。",
+      "text": "재료를 더 많이 넣을 수 있고, 더 빨리 요리하며, 여러 요리를 한 번에 만드는 업소용 화로를 추가합니다."
+    },
+    "KitchenExpanded.config.Dismantle.ReturnPercent": {
+      "en": "How much of its materials a stove gives back when you take it down, as a percent of its recipe. 50 is about half, like other furniture in the game. 0 gives nothing back and 100 gives back everything. The total is rounded down, but it is always at least one item unless this is 0. A stove whose Returns list is filled in gives back that list instead.",
+      "zh": "拆除灶台时返还多少材料，按配方的百分比计。50 约为一半，和普通家具一样。0 什么都不返还，100 全部返还。总数向下取整，但只要不是 0，至少返还一件。填了 Returns 清单的灶台按清单返还。",
+      "text": "화로를 해체할 때 재료를 얼마나 돌려줄지 레시피에 대한 퍼센트로 정합니다. 50이면 게임의 다른 가구처럼 절반 정도입니다. 0이면 아무것도 돌려주지 않고, 100이면 전부 돌려줍니다. 합계는 내림하지만, 0이 아니면 항상 최소 1개는 돌려줍니다. Returns 목록을 채운 화로는 대신 그 목록대로 돌려줍니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.MaxIngredients": {
+      "en": "How many ingredients the Professional Stove holds at once. The game's stoves hold 5. Large foods can fill the pot's space before you reach the number.",
+      "zh": "商用灶台一次最多放多少份食材。游戏里的灶台最多 5 份。食材太大时，可能还没到这个数，锅里的格子就先满了。",
+      "text": "업소용 화로에 한 번에 넣을 수 있는 재료의 수입니다. 게임의 화로에는 5개까지 들어갑니다. 큰 식재료를 넣으면 이 수에 이르기 전에 냄비 공간이 찰 수 있습니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.CookSpeed": {
+      "en": "How fast the Professional Stove cooks. The Large Stove is 1.2, and 2 cooks twice as fast as 1. Applies from the next pot.",
+      "zh": "商用灶台的烹饪速度。大型燃气灶是 1.2，2 比 1 快一倍。从下一锅开始生效。",
+      "text": "업소용 화로의 요리 속도입니다. 대형 화로는 1.2이고, 2는 1보다 두 배 빠릅니다. 다음 냄비부터 적용됩니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.QualityBonus": {
+      "en": "How much the Professional Stove adds to the quality of what it cooks. The Large Stove adds 5.",
+      "zh": "商用灶台做出的菜增加多少品质。大型燃气灶增加 5。",
+      "text": "업소용 화로로 만든 요리의 품질이 얼마나 오르는지 정합니다. 대형 화로는 5만큼 올려 줍니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.FuelUse": {
+      "en": "How fast the Professional Stove burns fuel while it cooks. The Large Stove is 0.45. 0 uses no fuel, but it still needs some to light.",
+      "zh": "商用灶台烹饪时消耗燃料的速度。大型燃气灶是 0.45。0 表示不消耗，但点火时仍然要有燃料。",
+      "text": "업소용 화로가 요리하는 동안 연료를 쓰는 속도입니다. 대형 화로는 0.45입니다. 0이면 연료를 쓰지 않지만, 불을 붙이려면 연료가 조금 있어야 합니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.DishesAtOnce": {
+      "en": "How many different dishes the Professional Stove can make in one go before Cooking level 3. From level 3 the game lets every stove make as many as the ingredients allow. 1 makes it work like any other stove.",
+      "zh": "烹饪等级不到 3 级时，商用灶台一次最多能做几道不同的菜。到 3 级后，游戏里所有灶台都能按食材做出多道菜。1 表示和普通灶台一样。",
+      "text": "요리 레벨 3이 되기 전에 업소용 화로로 한 번에 만들 수 있는 서로 다른 요리의 수입니다. 레벨 3부터는 게임의 모든 화로에서 재료가 되는 만큼 여러 요리를 만들 수 있습니다. 1이면 다른 화로와 똑같습니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.CookSideBySide": {
+      "en": "When the Professional Stove makes several dishes, they cook at the same time, so the pot takes as long as the slowest dish. Turn this off to add up the time of every dish, like the game's stoves do. Applies from the next pot.",
+      "zh": "商用灶台一次做多道菜时，所有菜同时烹饪，总时间等于最慢的那道菜。关闭后会把每道菜的时间加起来，和游戏里的灶台一样。从下一锅开始生效。",
+      "text": "업소용 화로로 여러 요리를 만들 때 모두 동시에 조리되어, 가장 오래 걸리는 요리의 시간만큼만 걸립니다. 끄면 게임의 화로처럼 모든 요리의 시간을 더합니다. 다음 냄비부터 적용됩니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.Returns": {
+      "en": "What a Professional Stove gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). none gives nothing back. A list gives back exactly what it names, and it can name any items. Up to 7 different items, up to 99 of each. If the list cannot be read or names an item that does not exist, the stove gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除商用灶台时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 none 什么都不返还。写清单就照清单返还，可以是任何物品。最多 7 种物品，每种最多 99 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "업소용 화로를 해체할 때 돌려받는 것입니다. Materials와 같은 형식으로 씁니다. 비워 두면 재료를 ReturnPercent(Dismantle 섹션) 비율만큼 돌려줍니다. none이면 아무것도 돌려주지 않습니다. 목록을 쓰면 정확히 그대로 돌려주며, 어떤 아이템이든 쓸 수 있습니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 목록을 읽을 수 없거나 없는 아이템이 있으면 대신 ReturnPercent 비율로 돌려주고, 이유는 LogOutput.log에 나옵니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.CraftLevel": {
+      "en": "The Production level you need to craft the Professional Stove. Its recipe shows at the workbench once you reach it.",
+      "zh": "制作商用灶台需要的生产等级。达到后配方就会出现在工作台。",
+      "text": "업소용 화로를 제작하는 데 필요한 생산 레벨입니다. 이 레벨이 되면 작업대에 레시피가 나옵니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.ShopPrice": {
+      "en": "What the furniture shops ask for a Professional Stove before the disaster. The Large Stove costs 80 there.",
+      "zh": "灾难前家具店卖商用灶台的价格。大型燃气灶在那里卖 80。",
+      "text": "재난 전 가구 상점에서 업소용 화로를 파는 가격입니다. 그곳의 대형 화로는 80입니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.ShopStock": {
+      "en": "How many Professional Stoves each furniture shop has for sale before the disaster. These are the shops that sell the Large Stove. 0 takes them off the shelves. If a shop already has more than this, its stock drops to this number. Stoves you already bought stay yours.",
+      "zh": "灾难前每家家具店有几台商用灶台出售，也就是出售大型燃气灶的那些商店。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "재난 전 가구 상점마다 파는 업소용 화로의 수입니다. 대형 화로를 파는 상점들입니다. 0이면 팔지 않습니다. 상점에 이미 이보다 많이 있으면 재고가 이 수로 줄어듭니다. 이미 산 화로는 그대로 남습니다."
+    },
+    "KitchenExpanded.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Kitchen Expanded, then load your save. Every Professional Stove Package becomes a Large Stove Package, in your bags, in storage, on the floor and anywhere else in the save, and the shops stop selling the stove. Stoves you have placed or packed up are always saved as Large Stoves, so they are already safe. Then save the game, quit, and remove KitchenExpanded.dll. LogOutput.log lists what was changed. Turning this off again does not change the packages back.",
+      "zh": "移除厨房扩展模组之前请先打开此项，然后读取存档。背包、储物、地上以及存档里其他地方的商用灶台包裹都会变成大型燃气灶包裹，商店也不再出售商用灶台。已摆放和已打包的商用灶台本来就按大型燃气灶保存，不受影响。然后存档、退出游戏，再删除 KitchenExpanded.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Kitchen Expanded를 제거하기 전에 켜고, 세이브를 불러오세요. 가방, 보관함, 바닥 등 세이브 안에 있는 모든 업소용 화로 패키지가 대형 화로 패키지로 바뀌고, 상점에서 업소용 화로를 더 이상 팔지 않습니다. 설치했거나 포장한 화로는 항상 대형 화로로 저장되므로 이미 안전합니다. 그다음 게임을 저장하고 종료한 뒤 KitchenExpanded.dll을 삭제하세요. 바뀐 내용은 LogOutput.log에 나옵니다. 이 설정을 다시 꺼도 패키지는 원래대로 돌아오지 않습니다."
+    },
+    "KitchenExpanded.config.ProfessionalStove.Materials": {
+      "en": "What crafting a Professional Stove Package takes, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作商用灶台包裹所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "업소용 화로 패키지를 제작하는 데 드는 재료입니다. 아이템 id:개수 쌍을 쉼표로 구분해 씁니다. 서로 다른 아이템 7개까지, 각각 99개까지 쓸 수 있습니다. 게임이 쓸 수 없는 목록(없는 아이템, 염료, 다른 레시피와 같은 재료)이면 기본값을 쓰고, 이유는 LogOutput.log에 나옵니다."
+    }
+  }
+}

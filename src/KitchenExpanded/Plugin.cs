@@ -15,7 +15,7 @@ namespace KitchenExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.kitchenexpanded";
-    private const string Version = "0.1.1";
+    private const string Version = "0.1.2";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -116,8 +116,8 @@ public sealed class Plugin : BasePlugin
             $"When the {name} makes several dishes, they cook at the same time, so the pot takes as long as the slowest dish. Turn this off to add up the time of every dish, like the game's stoves do. Applies from the next pot.\n" +
             $"{chinese}一次做多道菜时，所有菜同时烹饪，总时间等于最慢的那道菜。关闭后会把每道菜的时间加起来，和游戏里的灶台一样。从下一锅开始生效。");
         var materials = Config.Bind(section, StoveChoices.MaterialsKey, defaults.Materials, new ConfigDescription(
-            $"What crafting a {name} Package takes, written as item id:count pairs split by commas. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
-            $"制作{chinese}包裹所需的材料，写成「物品id:数量」，用逗号隔开。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单（物品不存在，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+            $"What crafting a {name} Package takes, written as item id:count pairs split by commas. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
+            $"制作{chinese}包裹所需的材料，写成「物品id:数量」，用逗号隔开。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
             null, listTags.Append($"ModManager.Makes={kind.Ids.Item}").ToArray<object>()));
         var returns = Config.Bind(section, StoveChoices.ReturnsKey, defaults.Returns, new ConfigDescription(
             $"What a {name} gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). {MaterialList.NoItems} gives nothing back. A list gives back exactly what it names, and it can name any items. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. If the list cannot be read or names an item that does not exist, the stove gives back the ReturnPercent share instead, and LogOutput.log says why.\n" +

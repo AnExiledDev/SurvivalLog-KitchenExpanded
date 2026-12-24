@@ -29,6 +29,12 @@ public class UninstallTests
     }
 
     [Fact]
+    public void ThePlainRecipeAndEveryColorsRecipeAreTakenOff()
+    {
+        Assert.Equal(new[] { 98001, 980011, 980012, 980013, 980014, 980015, 980016, 980017, 980018 }, Uninstall.RecipesOf(StoveRows.All));
+    }
+
+    [Fact]
     public void BoughtStovesAreRecordedAsLargeGasStoves()
     {
         var ours = StoveRows.Professional.Ids.Furniture;
