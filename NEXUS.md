@@ -1,13 +1,16 @@
 Name: Kitchen Expanded
-Summary: Adds the Professional Stove, a restaurant stove that holds 10 ingredients, cooks faster than any other stove and makes two different dishes at once, even before Cooking level 3. Flames, steam and the fan move while it cooks. Dye it in 8 colors. Craft it, or buy it in shops before the disaster. The numbers are settings, and one makes removal safe.
+Summary: Adds the Professional Stove, an electric restaurant stove with a fuel backup for power outages. It holds 10 ingredients, cooks faster than any other stove and makes two dishes at once, even before Cooking level 3. Flames, steam and the fan move while it cooks. Dye it in 8 colors. Craft or buy it. The numbers are settings, and one makes removal safe.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
 
-Kitchen Expanded adds the Professional Stove to Survival Log, a big stove from a restaurant kitchen. It goes where a Large Stove goes and burns the same fuel.
+Kitchen Expanded adds the Professional Stove to Survival Log, a big electric stove from a restaurant kitchen. It goes where a Large Stove goes.
 
 [size=5]Main features[/size]
 [list]
+[*][b]Electric[/b]: with the power on, it cooks on electricity and burns no fuel. It draws 40 power while it cooks, like the Electric Oven, and shows in the power panel.[/*]
+[*][b]Fuel backup[/b]: a switch on the stove's cooking screen, off until you turn it on. With it on, the stove burns the fuel in its slots when the power is out, and goes back to electricity when the power comes back. The food keeps cooking through the switch. Each stove has its own switch, and your save keeps it.[/*]
+[*][b]It tells you why[/b]: the cooking screen says whether the stove is running on electricity or fuel, and why it stopped when it has neither.[/*]
 [*][b]10 ingredients[/b]: twice as many as the Large Stove holds. Large foods can fill the pot sooner.[/*]
 [*][b]Faster cooking[/b]: faster than any other stove in the game.[/*]
 [*][b]Two dishes at once[/b]: the game only lets you make several dishes in one pot from Cooking level 3. This stove makes two before that. From level 3 it makes as many as its ingredients allow.[/*]
@@ -15,7 +18,7 @@ Kitchen Expanded adds the Professional Stove to Survival Log, a big stove from a
 [*][b]It moves while it cooks[/b]: the burners light, the pots steam, the lids rattle and the hood fan spins. A second dish lights up the other half of the stove. A timer on the stove shows the time left, and it blinks green when the food is done.[/*]
 [*][b]Dye it[/b]: craft it in any of the game's 8 colors, or dye it later like other furniture. The color goes on the painted panels.[/*]
 [*][b]Craft or buy[/b]: the recipe shows at the workbench once you reach its Production level. Before the disaster, the furniture shops that sell the Large Stove sell this one too.[/*]
-[*][b]Settings[/b]: you set how many ingredients it holds, its speed, quality bonus and fuel use, how many dishes it makes, its materials, what it gives back when taken down, Production level, shop price and shop stock. Change them on the Mod Manager's Mods screen or in the config file.[/*]
+[*][b]Settings[/b]: you set how many ingredients it holds, its speed, quality bonus, power use and backup fuel use, how many dishes it makes, its materials, what it gives back when taken down, Production level, shop price and shop stock. Change them on the Mod Manager's Mods screen or in the config file.[/*]
 [*][b]Safe to remove[/b]: the game saves the stove as a Large Stove, so a save still loads without the mod. Before you remove it, turn on the UninstallPrep setting and load your save. The stove's packages in bags and storage become Large Stove Packages, so nothing is lost. Then save, quit and delete KitchenExpanded.dll.[/*]
 [*][b]Six languages[/b]: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The stove's name and description follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
@@ -23,18 +26,18 @@ Kitchen Expanded adds the Professional Stove to Survival Log, a big stove from a
 [size=5]Default numbers[/size]
 [list]
 [*]Large Stove: 5 ingredients, cooking speed 1.2, quality bonus 5.[/*]
-[*]Professional Stove: 10 ingredients, cooking speed 1.5, quality bonus 5. Production level 4, or 240 in the shops.[/*]
+[*]Professional Stove: 10 ingredients, cooking speed 1.5, quality bonus 5. Draws 40 power, and the backup burns fuel at 0.45 like the Large Stove. Production level 4, or 240 in the shops.[/*]
 [/list]
 
 [size=5]Works with Cooking Hub and Stacking[/size]
-Before Cooking level 3, Cooking Hub's queue still cooks one dish at a time on this stove. To make two, put the ingredients in the pot yourself.
+Before Cooking level 3, Cooking Hub's queue still cooks one dish at a time on this stove. To make two, put the ingredients in the pot yourself. Cooking Hub sees the stove as electric, so it doesn't refuel it or start a cook on it while the power is out, even with the backup on. Start those from the stove's own screen.
 
 [center][img]https://sldb.core-directive.com/img/mods-banner.jpg[/img]
 [size=4][url=https://www.nexusmods.com/survivallog/mods/73]Get Mod Manager[/url] to set up all your mods in game  |  [url=https://sldb.core-directive.com/en/]Open the Survival Log wiki[/url] for items, recipes and maps[/size][/center]
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 or newer. Kitchen Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. The stove's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
@@ -62,10 +65,13 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-KitchenEx
 [line]
 [size=5]简体中文[/size]
 
-厨房扩展为《Survival Log》新增商用灶台，一台餐馆后厨用的大灶台。它能放在大型燃气灶能放的地方，用的燃料也一样。
+厨房扩展为《Survival Log》新增商用灶台，一台餐馆后厨用的大电灶台。它能放在大型燃气灶能放的地方。
 
 [size=5]主要功能[/size]
 [list]
+[*][b]用电[/b]：有电时用电烹饪，不烧燃料。烹饪时耗电 40，和电烤箱一样，会显示在电力面板里。[/*]
+[*][b]备用燃料[/b]：灶台烹饪界面上的开关，默认关闭。打开后，停电时灶台会烧燃料槽里的燃料，来电后再改回用电。切换时饭菜继续做，不会中断。每台灶台有自己的开关，存档会记住。[/*]
+[*][b]告诉你原因[/b]：烹饪界面会显示灶台正在用电还是烧燃料，两样都没有时会说明为什么停了。[/*]
 [*][b]能放 10 份食材[/b]：是大型燃气灶的两倍。食材太大时，锅里的格子会先满。[/*]
 [*][b]做饭更快[/b]：比游戏里其他灶台都快。[/*]
 [*][b]一次做两道菜[/b]：游戏要到烹饪等级 3 才能一锅做多道菜，这台灶在那之前就能做两道。到 3 级后，食材够做几道就做几道。[/*]
@@ -73,7 +79,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-KitchenEx
 [*][b]做饭时会动[/b]：炉火点燃，锅里冒蒸汽，锅盖抖动，排风扇转起来。做第二道菜时，另一半灶台也会亮。灶台上的计时器显示剩余时间，做好后闪绿光。[/*]
 [*][b]可以染色[/b]：制作时可选游戏的 8 种颜色，之后也能像其他家具一样染色。颜色上在喷漆面板上。[/*]
 [*][b]制作或购买[/b]：达到对应的生产等级后，配方就会出现在工作台。灾难前，卖大型燃气灶的家具店也会卖它。[/*]
-[*][b]设置[/b]：食材数量、烹饪速度、品质加成、燃料消耗、一次做几道菜、材料、拆除返还、生产等级、商店价格和库存都由你决定。可以在 Mod Manager 的「模组」界面改，也可以改配置文件。[/*]
+[*][b]设置[/b]：食材数量、烹饪速度、品质加成、耗电量、备用燃料消耗、一次做几道菜、材料、拆除返还、生产等级、商店价格和库存都由你决定。可以在 Mod Manager 的「模组」界面改，也可以改配置文件。[/*]
 [*][b]可以放心移除[/b]：游戏会把商用灶台存成大型燃气灶，所以移除本模组后存档仍能读取。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的商用灶台包裹会变成大型燃气灶包裹，不会丢失。然后存档、退出，再删除 KitchenExpanded.dll。[/*]
 [*][b]六种语言[/b]：英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。灶台的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
@@ -81,17 +87,17 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-KitchenEx
 [size=5]默认数值[/size]
 [list]
 [*]大型燃气灶：5 份食材，烹饪速度 1.2，品质加成 5。[/*]
-[*]商用灶台：10 份食材，烹饪速度 1.5，品质加成 5。需要生产等级 4，商店价格 240。[/*]
+[*]商用灶台：10 份食材，烹饪速度 1.5，品质加成 5。耗电 40，备用燃料的消耗速度和大型燃气灶一样是 0.45。需要生产等级 4，商店价格 240。[/*]
 [/list]
 
 [size=5]可与 Cooking Hub 和 Stacking 一起使用[/size]
-烹饪等级不到 3 级时，Cooking Hub 的队列在这台灶上一次仍只做一道菜。想做两道，请自己把食材放进锅里。
+烹饪等级不到 3 级时，Cooking Hub 的队列在这台灶上一次仍只做一道菜。想做两道，请自己把食材放进锅里。Cooking Hub 把这台灶当作电器，所以停电时即使打开了备用燃料，它也不会给灶台加燃料或开始烹饪。请在灶台自己的界面里操作。
 
 [url=https://www.nexusmods.com/survivallog/mods/73]获取 Mod Manager[/url]，在游戏里设置所有模组。[url=https://sldb.core-directive.com/zh/]打开 Survival Log 维基[/url]，物品、配方、地图一查就有。
 
 [size=5]前置需求[/size]
 [list]
-[*]Survival Log 1.2.24806。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.2.25264。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。灶台的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]

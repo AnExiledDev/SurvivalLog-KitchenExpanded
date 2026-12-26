@@ -20,8 +20,30 @@ public static class Texts
         public static readonly Phrase Name = new("Professional Stove", "商用灶台");
 
         public static readonly Phrase Description = new(
-            "A big restaurant stove with two ovens, a griddle and a hood. Holds more ingredients, cooks faster and can make several dishes at once.",
-            "餐馆后厨用的大灶台，带两个烤箱、一块铁板和抽油烟机。能放更多食材，做饭更快，还能一次做好几道菜。");
+            "A big electric restaurant stove with two ovens, a griddle and a hood. Holds more ingredients, cooks faster and can make several dishes at once. Turn on its fuel backup and it burns fuel when the power is out.",
+            "餐馆后厨用的大电灶台，带两个烤箱、一块铁板和抽油烟机。能放更多食材，做饭更快，还能一次做好几道菜。打开备用燃料后，停电时会烧燃料。");
+    }
+
+    /// <summary>The lines the mod adds to the stove's cooking screen.</summary>
+    public static class Screen
+    {
+        /// <summary>The switch's label.</summary>
+        public static readonly Phrase BackupLabel = new("Fuel backup", "备用燃料");
+
+        /// <summary>Under the switch: what it does.</summary>
+        public static readonly Phrase BackupLine = new("Burns the fuel below when the power is out.", "停电时烧下面的燃料。");
+
+        // What the stove runs on now, or why it can't cook.
+        public static readonly Phrase UsingPower = new("Runs on electricity.", "正在用电。");
+        public static readonly Phrase UsingFuel = new("The power is out. Runs on fuel.", "停电了，正在烧燃料。");
+        public static readonly Phrase NoPower = new("The power is out. Turn on fuel backup to cook with fuel.", "停电了。打开备用燃料就能烧燃料做饭。");
+        public static readonly Phrase NoFuel = new("The power is out and there is no fuel. Add fuel to cook.", "停电了，也没有燃料。加燃料才能做饭。");
+
+        /// <summary>The short text when a cook can't start: backup on, no power, no fuel.</summary>
+        public static readonly Phrase StartNoFuel = new("The power is out and the stove has no fuel.", "停电了，灶台里也没有燃料。");
+
+        /// <summary>The tip on a fuel the stove is not burning, which can be taken out.</summary>
+        public static readonly Phrase TakeOut = new("Click to take it out.", "点击取出。");
     }
 
     /// <summary>The game's eight dye colours, as its coloured packages name them.</summary>

@@ -71,11 +71,34 @@ public class StoveRowsTests
         Assert.Equal(75, Field(plan, Table.Furniture, "FurniturePrice"));
     }
 
-    // Every stove in the game stops at 5 ingredients and the best cooks at 1.2, so ours has to beat both.
+    // The stove runs on the base's power: cook type 2 is the one the game checks the power for and never burns fuel on.
+    [Fact]
+    public void TheStoveCooksOnPowerAndKeepsItsBackupFuelRate()
+    {
+        var plan = Plan();
+
+        Assert.Equal(StoveRows.Electric, Field(plan, Table.Cook, "CookType"));
+        Assert.Equal(0.45f, Field(plan, Table.Cook, "FuelRate"));
+    }
+
+    // A furniture row draws power only with IsElectrical on, and the power panel lists it like the Electric Oven.
+    [Fact]
+    public void ThePowerUseGoesIntoTheFurnitureRow()
+    {
+        var plan = Plan(Stove.Defaults with { PowerUse = 55 });
+
+        Assert.True((bool)Field(plan, Table.Furniture, "IsElectrical"));
+        Assert.Equal(1, Field(plan, Table.Furniture, "ElectricalType"));
+        Assert.Equal(1, Field(plan, Table.Furniture, "PowerMode"));
+        Assert.Equal(55, Field(plan, Table.Furniture, "PowerCost"));
+    }
+
+    // Every stove in the game stops at 5 ingredients and the best cooks at 1.2, so ours has to beat both. It draws what
+    // the Electric Oven draws, the most of the game's electric cookers.
     [Fact]
     public void TheDefaultsAreAsDesigned()
     {
-        Assert.Equal(new StoveSettings(10, 1.5f, 5, 0.45f, 2, true, "20004:6, 20360:3, 20104:3, 20210:2, 20361:2", 4, 240, 1), Stove.Defaults);
+        Assert.Equal(new StoveSettings(10, 1.5f, 5, 0.45f, 2, true, "20004:6, 20360:3, 20104:3, 20210:2, 20361:2", 4, 240, 1, PowerUse: 40), Stove.Defaults);
         Assert.InRange(Stove.Defaults.CraftLevel, StoveRows.LowestCraftLevel, StoveRows.TopCraftLevel);
     }
 

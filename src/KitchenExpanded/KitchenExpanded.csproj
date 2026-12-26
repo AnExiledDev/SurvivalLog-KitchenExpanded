@@ -34,18 +34,19 @@
     <Reference Include="$(ToolkitDll)" Private="false" />
   </ItemGroup>
 
-  <!-- The model, its pictures and the icon travel inside the DLL. -->
+  <!-- The model, its pictures, the icon and the cooking screen script travel inside the DLL. -->
   <ItemGroup>
     <EmbeddedResource Include="..\..\assets\*" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="page.js" LogicalName="KitchenExpanded.page.js" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->
   <ItemGroup>
     <AssemblyMetadata Include="ModManager.Name" Value="Kitchen Expanded&#10;厨房扩展" />
-    <AssemblyMetadata Include="ModManager.Description" Value="Adds a professional kitchen stove that holds more ingredients, cooks faster and makes several dishes at once.&#10;新增一台商用灶台：能放更多食材，做饭更快，还能一次做好几道菜。" />
+    <AssemblyMetadata Include="ModManager.Description" Value="Adds a professional electric stove with a fuel backup for power outages. It holds more ingredients, cooks faster and makes several dishes at once.&#10;新增一台商用电灶台，停电时可以改烧燃料。能放更多食材，做饭更快，还能一次做好几道菜。" />
     <AssemblyMetadata Include="ModManager.Author" Value="AnExiledDev" />
     <AssemblyMetadata Include="ModManager.Category" Value="Gameplay" />
-    <AssemblyMetadata Include="ModManager.GameVersion" Value="1.2.24806" />
+    <AssemblyMetadata Include="ModManager.GameVersion" Value="1.2.25264" />
     <AssemblyMetadata Include="ModManager.Settings" Value="Live" />
     <AssemblyMetadata Include="ModManager.GitHub" Value="AnExiledDev/SurvivalLog-KitchenExpanded" />
     <AssemblyMetadata Include="ModManager.Changelog" Value="https://github.com/AnExiledDev/SurvivalLog-KitchenExpanded/blob/main/CHANGELOG.md" />

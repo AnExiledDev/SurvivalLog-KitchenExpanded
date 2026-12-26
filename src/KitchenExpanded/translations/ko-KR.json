@@ -31,9 +31,49 @@
       "text": "업소용 화로"
     },
     "KitchenExpanded.Texts.Professional.Description": {
-      "en": "A big restaurant stove with two ovens, a griddle and a hood. Holds more ingredients, cooks faster and can make several dishes at once.",
-      "zh": "餐馆后厨用的大灶台，带两个烤箱、一块铁板和抽油烟机。能放更多食材，做饭更快，还能一次做好几道菜。",
-      "text": "오븐 두 개, 철판, 후드가 달린 커다란 식당용 화로입니다. 재료를 더 많이 넣을 수 있고, 더 빨리 요리하며, 여러 요리를 한 번에 만들 수 있습니다."
+      "en": "A big electric restaurant stove with two ovens, a griddle and a hood. Holds more ingredients, cooks faster and can make several dishes at once. Turn on its fuel backup and it burns fuel when the power is out.",
+      "zh": "餐馆后厨用的大电灶台，带两个烤箱、一块铁板和抽油烟机。能放更多食材，做饭更快，还能一次做好几道菜。打开备用燃料后，停电时会烧燃料。",
+      "text": "오븐 두 개, 철판, 후드가 달린 커다란 식당용 전기 화로입니다. 재료를 더 많이 넣을 수 있고, 더 빨리 요리하며, 여러 요리를 한 번에 만들 수 있습니다. 예비 연료를 켜 두면 정전 때 연료를 태웁니다."
+    },
+    "KitchenExpanded.Texts.Screen.BackupLabel": {
+      "en": "Fuel backup",
+      "zh": "备用燃料",
+      "text": "예비 연료"
+    },
+    "KitchenExpanded.Texts.Screen.BackupLine": {
+      "en": "Burns the fuel below when the power is out.",
+      "zh": "停电时烧下面的燃料。",
+      "text": "정전 때 아래 연료를 태웁니다."
+    },
+    "KitchenExpanded.Texts.Screen.UsingPower": {
+      "en": "Runs on electricity.",
+      "zh": "正在用电。",
+      "text": "전기로 작동 중입니다."
+    },
+    "KitchenExpanded.Texts.Screen.UsingFuel": {
+      "en": "The power is out. Runs on fuel.",
+      "zh": "停电了，正在烧燃料。",
+      "text": "정전입니다. 연료로 작동 중입니다."
+    },
+    "KitchenExpanded.Texts.Screen.NoPower": {
+      "en": "The power is out. Turn on fuel backup to cook with fuel.",
+      "zh": "停电了。打开备用燃料就能烧燃料做饭。",
+      "text": "정전입니다. 예비 연료를 켜면 연료로 요리할 수 있습니다."
+    },
+    "KitchenExpanded.Texts.Screen.NoFuel": {
+      "en": "The power is out and there is no fuel. Add fuel to cook.",
+      "zh": "停电了，也没有燃料。加燃料才能做饭。",
+      "text": "정전이고 연료도 없습니다. 요리하려면 연료를 넣으세요."
+    },
+    "KitchenExpanded.Texts.Screen.StartNoFuel": {
+      "en": "The power is out and the stove has no fuel.",
+      "zh": "停电了，灶台里也没有燃料。",
+      "text": "정전이고 화로에 연료가 없습니다."
+    },
+    "KitchenExpanded.Texts.Screen.TakeOut": {
+      "en": "Click to take it out.",
+      "zh": "点击取出。",
+      "text": "클릭하면 꺼냅니다."
     },
     "KitchenExpanded.Texts.DyeColours.SageGreen": {
       "en": "Sage Green",
@@ -161,9 +201,9 @@
       "text": "Kitchen Expanded"
     },
     "KitchenExpanded.about.Description": {
-      "en": "Adds a professional kitchen stove that holds more ingredients, cooks faster and makes several dishes at once.",
-      "zh": "新增一台商用灶台：能放更多食材，做饭更快，还能一次做好几道菜。",
-      "text": "재료를 더 많이 넣을 수 있고, 더 빨리 요리하며, 여러 요리를 한 번에 만드는 업소용 화로를 추가합니다."
+      "en": "Adds a professional electric stove with a fuel backup for power outages. It holds more ingredients, cooks faster and makes several dishes at once.",
+      "zh": "新增一台商用电灶台，停电时可以改烧燃料。能放更多食材，做饭更快，还能一次做好几道菜。",
+      "text": "정전 때 쓸 예비 연료가 있는 업소용 전기 화로를 추가합니다. 재료를 더 많이 넣을 수 있고, 더 빨리 요리하며, 여러 요리를 한 번에 만듭니다."
     },
     "KitchenExpanded.config.Dismantle.ReturnPercent": {
       "en": "How much of its materials a stove gives back when you take it down, as a percent of its recipe. 50 is about half, like other furniture in the game. 0 gives nothing back and 100 gives back everything. The total is rounded down, but it is always at least one item unless this is 0. A stove whose Returns list is filled in gives back that list instead.",
@@ -185,10 +225,15 @@
       "zh": "商用灶台做出的菜增加多少品质。大型燃气灶增加 5。",
       "text": "업소용 화로로 만든 요리의 품질이 얼마나 오르는지 정합니다. 대형 화로는 5만큼 올려 줍니다."
     },
+    "KitchenExpanded.config.ProfessionalStove.PowerUse": {
+      "en": "How much power the Professional Stove draws while it cooks on electricity. The Electric Oven draws 40, the most of any electric cooker in the game. 0 draws nothing, but the stove still needs the power on.",
+      "zh": "商用灶台用电烹饪时的耗电量。电烤箱是 40，是游戏里耗电最多的烹饪电器。0 表示不耗电，但仍然要有电才能用。",
+      "text": "업소용 화로가 전기로 요리할 때 쓰는 전력입니다. 전기 오븐은 40으로, 게임의 전기 조리 기구 중 가장 많이 씁니다. 0이면 전기를 쓰지 않지만, 전기는 들어와 있어야 합니다."
+    },
     "KitchenExpanded.config.ProfessionalStove.FuelUse": {
-      "en": "How fast the Professional Stove burns fuel while it cooks. The Large Stove is 0.45. 0 uses no fuel, but it still needs some to light.",
-      "zh": "商用灶台烹饪时消耗燃料的速度。大型燃气灶是 0.45。0 表示不消耗，但点火时仍然要有燃料。",
-      "text": "업소용 화로가 요리하는 동안 연료를 쓰는 속도입니다. 대형 화로는 0.45입니다. 0이면 연료를 쓰지 않지만, 불을 붙이려면 연료가 조금 있어야 합니다."
+      "en": "How fast the Professional Stove burns fuel when its fuel backup is on and the power is out. The Large Stove is 0.45. 0 burns nothing, but there still has to be fuel in the stove.",
+      "zh": "商用灶台打开备用燃料后，停电时消耗燃料的速度。大型燃气灶是 0.45。0 表示不消耗，但灶里仍然要有燃料。",
+      "text": "예비 연료를 켜 두고 정전일 때 업소용 화로가 연료를 태우는 속도입니다. 대형 화로는 0.45입니다. 0이면 연료를 쓰지 않지만, 화로에 연료는 있어야 합니다."
     },
     "KitchenExpanded.config.ProfessionalStove.DishesAtOnce": {
       "en": "How many different dishes the Professional Stove can make in one go before Cooking level 3. From level 3 the game lets every stove make as many as the ingredients allow. 1 makes it work like any other stove.",

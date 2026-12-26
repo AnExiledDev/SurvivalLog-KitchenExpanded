@@ -70,6 +70,16 @@ public static class StoveRows
     public const int LowestCraftLevel = 2;
     public const int TopCraftLevel = 5;
 
+    /// <summary>
+    /// The Electric Oven's power cost (furniture 802, game 1.2.25264), the most any of the game's electric cooking
+    /// furniture draws. The microwaves draw 30, the Ration Press 20 and the small cookers 8 to 10.
+    /// </summary>
+    public const int ElectricOvenPower = 40;
+
+    /// <summary>The cook types the game knows: 1 burns fuel, 2 runs on the base's power.</summary>
+    public const int BurnsFuel = 1;
+    public const int Electric = 2;
+
     /// <summary>The pre-disaster shops (Config_ShopFurniture) that sell the Large Stove.</summary>
     public static readonly IReadOnlyList<int> Shops = new[] { 1, 14, 15, 16 };
 
@@ -84,7 +94,7 @@ public static class StoveRows
         ResName = "P_KitchenExpanded_ProfessionalStove",
         ModelFile = "ProfessionalStove.glb",
         IconFile = "UI_Item_Icon_ProfessionalStove.png",
-        // The Large Stove holds 5, cooks at 1.2, adds 5 to quality and burns 0.45.
+        // The Large Stove holds 5, cooks at 1.2, adds 5 to quality and burns 0.45. It draws what the Electric Oven draws.
         Defaults = new StoveSettings(
             MaxIngredients: 10,
             CookSpeed: 1.5f,
@@ -95,13 +105,20 @@ public static class StoveRows
             Materials: "20004:6, 20360:3, 20104:3, 20210:2, 20361:2",
             CraftLevel: 4,
             ShopPrice: 240,
-            ShopStock: 1),
+            ShopStock: 1,
+            PowerUse: ElectricOvenPower),
     };
 
     public static readonly IReadOnlyList<StoveKind> All = new[] { Professional };
 
-    /// <summary>The stove that cooks by this cook row, or null for any other stove.</summary>
-    public static StoveKind? OfCookRow(int cook) => All.FirstOrDefault(kind => kind.Ids.Cook == cook);
+    /// <summary>The stove that cooks by this cook row, or null for any other stove. Asked every frame a stove cooks, so it makes nothing.</summary>
+    public static StoveKind? OfCookRow(int cook)
+    {
+        for (var i = 0; i < All.Count; i++)
+            if (All[i].Ids.Cook == cook) return All[i];
+
+        return null;
+    }
 
     /// <summary>The stove placed as this furniture, or null for any other. Asked for every piece of furniture, so it makes nothing.</summary>
     public static StoveKind? OfFurniture(int furniture)
@@ -174,6 +191,8 @@ public static class StoveRows
                 new RowField("MaxFoodCount", settings.MaxIngredients),
                 new RowField("SpeedRate", settings.CookSpeed),
                 new RowField("QualityBonus", settings.QualityBonus),
+                // It cooks on the base's power. The fuel slots and rate copied from the Large Stove stay for the backup.
+                new RowField("CookType", Electric),
                 new RowField("FuelRate", settings.FuelUse),
             }),
             new RowPlan(Table.Furniture, ids.Furniture, kind.Stock.Furniture, new[]
@@ -187,6 +206,11 @@ public static class StoveRows
                 new RowField("ResName", kind.ResName),
                 new RowField("ICON", kind.WebIcon),
                 new RowField("FurniturePrice", settings.ShopPrice),
+                // A power user the way the Electric Oven is: it draws only while it cooks, and the power panel lists it.
+                new RowField("IsElectrical", true),
+                new RowField("ElectricalType", 1),
+                new RowField("PowerMode", 1),
+                new RowField("PowerCost", settings.PowerUse),
                 // What taking it down gives back. The copied row would give the Large Stove's parts.
                 new RowField("RemoveGet", (givenBack ?? MaterialList.GivenBack(materials, settings.ReturnPercent)).ToArray()),
             }),

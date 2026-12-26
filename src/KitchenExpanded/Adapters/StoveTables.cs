@@ -70,9 +70,24 @@ internal sealed class StoveTables
             return;
         }
 
+        var isChange = _appliedSettings != null && !ReferenceEquals(settings, _appliedSettings);
+
         _seen.CopyTo(_applied, 0);
         _appliedSettings = settings;
         Write(config, tables, text, settings);
+
+        // The game keeps its list of what draws power and the panel's figures until something tells it they changed.
+        if (isChange) Step("power use", RefreshPower);
+    }
+
+    private static void RefreshPower()
+    {
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+
+        if (world == null) return;
+
+        world._AgentManager?.InvalidateHomeElecCache();
+        world._PowerManager?.ForceUpdatePanel();
     }
 
     private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<StoveSettings> settings)
@@ -156,7 +171,7 @@ internal sealed class StoveTables
         {
             var ids = kind.Ids;
 
-            _log($"{kind.Name} added: item {ids.Item}, furniture {ids.Furniture}, recipe {ids.Recipe}, cook row {ids.Cook}; holds {wanted.MaxIngredients}, speed {wanted.CookSpeed}, quality {wanted.QualityBonus}, fuel {wanted.FuelUse}, {wanted.Dishes} dishes before the Cooking level for several{(wanted.SideBySide ? ", side by side" : "")}, Production level {wanted.CraftLevel}, materials {MaterialText(materials)}, price {wanted.ShopPrice}, stock {wanted.ShopStock}");
+            _log($"{kind.Name} added: item {ids.Item}, furniture {ids.Furniture}, recipe {ids.Recipe}, cook row {ids.Cook}; holds {wanted.MaxIngredients}, speed {wanted.CookSpeed}, quality {wanted.QualityBonus}, power {wanted.PowerUse}, backup fuel {wanted.FuelUse}, {wanted.Dishes} dishes before the Cooking level for several{(wanted.SideBySide ? ", side by side" : "")}, Production level {wanted.CraftLevel}, materials {MaterialText(materials)}, price {wanted.ShopPrice}, stock {wanted.ShopStock}");
         }
     }
 

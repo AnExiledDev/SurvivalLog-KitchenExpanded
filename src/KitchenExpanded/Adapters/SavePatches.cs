@@ -12,7 +12,8 @@ namespace KitchenExpanded.Adapters;
 /// packed-furniture saves are hooked after they write their ids; the load is hooked where the game gathers a chapter's
 /// saves before creating them; moving furniture between chapters clones a save without its name, so the clone gets the
 /// marker back. AgentManager.SaveGame keeps the chapter's list from the last load when no agent is alive at all, and
-/// that list holds the stoves as loaded, so they are turned back into Large Stoves there. Every target was checked in
+/// that list holds the stoves as loaded, so they are turned back into Large Stoves there. Each stove's fuel backup switch
+/// rides in the marker, and comes back onto the stove the game makes from that save. Every target was checked in
 /// GameAssembly.dll: no relative jump or call in its first 14 bytes.
 /// </summary>
 internal static class SavePatches
@@ -20,10 +21,12 @@ internal static class SavePatches
     private const string IfMissed = "stoves may not save as Large Stoves";
 
     private static PatchKit? _hooks;
+    private static BackupSwitches? _backups;
 
-    public static void Apply(PatchKit hooks)
+    public static void Apply(PatchKit hooks, BackupSwitches backups)
     {
         _hooks = hooks;
+        _backups = backups;
 
         hooks.Patch(typeof(SavePatches), typeof(Furniture), "SaveGame", postfix: nameof(SaveAsStock), consequence: IfMissed);
         hooks.Patch(typeof(SavePatches), typeof(BagFurniture), "SaveGame", postfix: nameof(SaveAsStock), consequence: IfMissed);
@@ -39,6 +42,9 @@ internal static class SavePatches
             if (__0 == null) return;
 
             var fields = Read(__0);
+
+            // Uninstall prep saves every stove with its backup off, so the marker holds only what a Large Stove needs.
+            fields.IsBackupOn = !UninstallPrep.IsOn && IsBackupOn(__0);
 
             if (SaveTwin.ToStock(ref fields, StoveRows.All)) Write(__0, fields);
         }
@@ -73,6 +79,10 @@ internal static class SavePatches
     {
         try
         {
+            // Every load gives the stoves new ids, so the switches from the last one no longer point at the right stoves.
+            _backups?.Clear();
+            StovePower.Forget();
+
             if (__0 == null) return;
 
             var kinds = SaveTwin.Loadable(StoveRows.All, StoveTables.Skipped);
@@ -85,7 +95,12 @@ internal static class SavePatches
 
                 var fields = Read(save);
 
-                if (SaveTwin.FromStock(ref fields, kinds)) Write(save, fields);
+                if (!SaveTwin.FromStock(ref fields, kinds)) continue;
+
+                Write(save, fields);
+
+                // StartBattle writes the id it gives the stove into NewInstanceId once it has made it.
+                if (fields.IsBackupOn) _backups?.Loaded(() => save.NewInstanceId);
             }
         }
         catch (Exception ex)
@@ -106,12 +121,24 @@ internal static class SavePatches
         }
     }
 
+    /// <summary>
+    /// A fresh save carries the stove's id. A save kept from the last load carries the id the stove had in that save, and
+    /// the id it was given on load in NewInstanceId.
+    /// </summary>
+    private static bool IsBackupOn(AgentSave save)
+    {
+        if (_backups == null) return false;
+
+        return _backups.IsOn(save.SaveInstanceId) || (save.NewInstanceId != 0 && _backups.IsOn(save.NewInstanceId));
+    }
+
     private static SaveTwin.Fields Read(AgentSave save) => new()
     {
         AgentConfigId = save.AgentConfigId,
         IsBagFurniture = save.IsBagFurniture,
         BagFurnitureConfigId = save.BagFurnitureConfigId,
         Name = save.Name,
+        CookingType = save.CookingType,
     };
 
     private static void Write(AgentSave save, SaveTwin.Fields fields)
@@ -119,5 +146,6 @@ internal static class SavePatches
         save.AgentConfigId = fields.AgentConfigId;
         save.BagFurnitureConfigId = fields.BagFurnitureConfigId;
         save.Name = fields.Name;
+        save.CookingType = fields.CookingType;
     }
 }

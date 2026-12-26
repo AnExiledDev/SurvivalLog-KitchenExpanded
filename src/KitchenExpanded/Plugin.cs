@@ -15,7 +15,7 @@ namespace KitchenExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.kitchenexpanded";
-    private const string Version = "0.1.2";
+    private const string Version = "0.2.0";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -45,7 +45,10 @@ public sealed class Plugin : BasePlugin
         var tables = new StoveTables(message => Log.LogInfo(message));
         var hooks = new PatchKit(new Harmony(Guid), Warn);
 
-        SavePatches.Apply(hooks);
+        var backups = new BackupSwitches();
+
+        SavePatches.Apply(hooks, backups);
+        StovePower.Apply(hooks, backups);
         TableWakes.Apply(hooks);
         ShopStock.Apply(hooks);
         UninstallPrep.Apply(hooks);
@@ -55,6 +58,7 @@ public sealed class Plugin : BasePlugin
 
         StoveTicker.Log = message => Log.LogError(message);
         UninstallPrep.Log = message => Log.LogInfo(message);
+        StovePage.Start(message => Log.LogInfo(message), message => Log.LogWarning(message));
 
         var iconPlaced = false;
 
@@ -71,6 +75,7 @@ public sealed class Plugin : BasePlugin
             StoveRigs.Animate();
             tables.Tick(now);
             UninstallPrep.Tick();
+            StovePage.KeepInstalled(now);
         };
         AddComponent<StoveTicker>();
         Log.LogInfo($"Kitchen Expanded {Version} loaded");
@@ -104,9 +109,13 @@ public sealed class Plugin : BasePlugin
             $"How much the {name} adds to the quality of what it cooks. The Large Stove adds 5.\n" +
             $"{chinese}做出的菜增加多少品质。大型燃气灶增加 5。",
             new AcceptableValueRange<int>(0, 100)));
+        var power = Config.Bind(section, "PowerUse", defaults.PowerUse, new ConfigDescription(
+            $"How much power the {name} draws while it cooks on electricity. The Electric Oven draws {StoveRows.ElectricOvenPower}, the most of any electric cooker in the game. 0 draws nothing, but the stove still needs the power on.\n" +
+            $"{chinese}用电烹饪时的耗电量。电烤箱是 {StoveRows.ElectricOvenPower}，是游戏里耗电最多的烹饪电器。0 表示不耗电，但仍然要有电才能用。",
+            new AcceptableValueRange<int>(0, 200)));
         var fuel = Config.Bind(section, "FuelUse", defaults.FuelUse, new ConfigDescription(
-            $"How fast the {name} burns fuel while it cooks. The Large Stove is 0.45. 0 uses no fuel, but it still needs some to light.\n" +
-            $"{chinese}烹饪时消耗燃料的速度。大型燃气灶是 0.45。0 表示不消耗，但点火时仍然要有燃料。",
+            $"How fast the {name} burns fuel when its fuel backup is on and the power is out. The Large Stove is 0.45. 0 burns nothing, but there still has to be fuel in the stove.\n" +
+            $"{chinese}打开备用燃料后，停电时消耗燃料的速度。大型燃气灶是 0.45。0 表示不消耗，但灶里仍然要有燃料。",
             new AcceptableValueRange<float>(0f, 5f)));
         var dishes = Config.Bind(section, "DishesAtOnce", defaults.Dishes, new ConfigDescription(
             $"How many different dishes the {name} can make in one go before Cooking level 3. From level 3 the game lets every stove make as many as the ingredients allow. 1 makes it work like any other stove.\n" +
@@ -137,7 +146,7 @@ public sealed class Plugin : BasePlugin
             new AcceptableValueRange<int>(0, 20)));
 
         // Uninstall prep holds the stock at 0, so the shops stop listing the stove.
-        StoveSettings Read() => new(ingredients.Value, speed.Value, quality.Value, fuel.Value, dishes.Value, sideBySide.Value, materials.Value, level.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, _returnPercent!.Value, returns.Value);
+        StoveSettings Read() => new(ingredients.Value, speed.Value, quality.Value, fuel.Value, dishes.Value, sideBySide.Value, materials.Value, level.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, _returnPercent!.Value, returns.Value, power.Value);
 
         _reads[kind] = Read;
 
@@ -145,7 +154,7 @@ public sealed class Plugin : BasePlugin
         {
             CurrentSettings.Set(kind, Read());
             TableWakes.Wake();
-        }, ingredients, speed, quality, fuel, dishes, sideBySide, materials, returns, level, price, stock, _uninstallPrep!, _returnPercent!);
+        }, ingredients, speed, quality, power, fuel, dishes, sideBySide, materials, returns, level, price, stock, _uninstallPrep!, _returnPercent!);
     }
 
     private ConfigEntry<bool>? _uninstallPrep;

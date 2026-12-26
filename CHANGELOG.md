@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- The Professional Stove now runs on electricity. It draws 40 power while it cooks and burns no fuel. The new `PowerUse` setting changes how much it draws.
+- New fuel backup switch on the stove's cooking screen. Turn it on and the stove burns fuel when the power is out, then goes back to electricity when the power comes back. The food keeps cooking through the switch. It is off on every stove until you turn it on.
+- The cooking screen says whether the stove is running on electricity or fuel, and why it stopped when it has neither.
+- `FuelUse` is now how fast the fuel backup burns fuel.
+- Stoves you already placed become electric with the backup off. Fuel already in them stays, and you can take it out.
+
 ## 0.1.2
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

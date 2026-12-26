@@ -1,18 +1,23 @@
 # Kitchen Expanded
 
-Adds the Professional Stove to Survival Log, a big stove from a restaurant kitchen. It holds 10 ingredients, cooks faster than any other stove, and makes two different dishes at once from the first day.
+Adds the Professional Stove to Survival Log, a big electric stove from a restaurant kitchen. It holds 10 ingredients, cooks faster than any other stove, and makes two different dishes at once from the first day. Turn on its fuel backup and it keeps cooking on fuel when the power is out.
 
-It goes where a Large Stove goes and burns the same fuel. It has its own model and icon. You can craft it in any of the game's 8 colors, or dye it later like other furniture. The color goes on the painted panels, and the steel stays steel.
+It goes where a Large Stove goes. It has its own model and icon. You can craft it in any of the game's 8 colors, or dye it later like other furniture. The color goes on the painted panels, and the steel stays steel.
 
 ## What it does
 
 These are the default settings, and you can change every number for the Professional Stove.
 
-| Stove | Ingredients | Cooking speed | Quality bonus | Fuel use |
-| --- | --- | --- | --- | --- |
-| Fueled Stove | 4 | 1 | 0 | 0.45 |
-| Large Stove | 5 | 1.2 | 5 | 0.45 |
-| Professional Stove | 10 | 1.5 | 5 | 0.45 |
+| Stove | Runs on | Ingredients | Cooking speed | Quality bonus | Power use | Fuel use |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fueled Stove | Fuel | 4 | 1 | 0 | none | 0.45 |
+| Large Stove | Fuel | 5 | 1.2 | 5 | none | 0.45 |
+| Professional Stove | Electricity, with fuel as a backup | 10 | 1.5 | 5 | 40 | 0.45, only on backup |
+
+- **Electric**: with the power on, the stove cooks on electricity and burns no fuel. It draws 40 power while it cooks, like the Electric Oven, and shows in the power panel. It needs no fuel to start.
+- **Fuel backup**: a switch on the stove's cooking screen, off until you turn it on. Each stove has its own, and your save keeps it. With it on, the stove burns the fuel in its slots when the power is out, and goes back to electricity when the power comes back. The food keeps cooking through the switch.
+- **No power**: with the backup off, the stove won't start, and a cook that is already going pauses, like the game's other electric cookers. With the backup on but no fuel, it won't start, or pauses until you add fuel or the power comes back. The screen says which one it is using and why it stopped.
+- The fuel slots are always on the screen, so you can load the backup before an outage. Fuel the stove isn't burning can be taken out at any time.
 
 - **Several dishes at once**: the game only lets you make several dishes in one pot from Cooking level 3. The Professional Stove makes up to 2 before that. From level 3 it makes as many as its ingredients allow, like any other stove.
 - **They cook at the same time**: a pot with several dishes takes as long as the slowest dish. On the game's stoves, the time of every dish is added up.
@@ -37,7 +42,7 @@ You can change all of this. Taking the stove down gives back about half of its m
 
 ## Works with other mods
 
-- **Cooking Hub** works with the stove. Before Cooking level 3, its queue still cooks one dish at a time on it. To make two, put the ingredients in the pot yourself.
+- **Cooking Hub** works with the stove. Before Cooking level 3, its queue still cooks one dish at a time on it. To make two, put the ingredients in the pot yourself. Cooking Hub sees the stove as electric, so it doesn't refuel it or start a cook on it while the power is out, even with the backup on. Start those from the stove's own screen.
 - **Stacking** works with the stove too.
 
 ## Settings
@@ -46,7 +51,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.kitchenexpanded.cfg`, creat
 
 ## Save safety
 
-The game saves the Professional Stove as a Large Stove, and the mod turns it back when the save loads. Without the mod, your Professional Stoves become Large Stoves and the save still loads.
+The game saves the Professional Stove as a Large Stove, and the mod turns it back when the save loads. Without the mod, your Professional Stoves become Large Stoves and the save still loads. Each stove's fuel backup switch is saved with it.
 
 ## Uninstall
 
@@ -62,7 +67,7 @@ The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean,
 
 ## Requirements
 
-- Survival Log 1.2.24806.
+- Survival Log 1.2.25264.
 - BepInEx for Survival Log.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.33.0 or newer. Kitchen Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. The stove's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.

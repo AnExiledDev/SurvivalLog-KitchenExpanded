@@ -11,7 +11,9 @@ public sealed record RowIds(int Item, int Furniture, int Cook, int Recipe, int A
 /// What the player sets for one stove. Dishes is how many dishes one pot makes before the Cooking level at which the
 /// game allows several on any stove. SideBySide makes those dishes take as long as the slowest one, not all of them
 /// added up. Materials is written as id:count pairs, "20102:1, 20104:1". Returns is what taking the stove down gives
-/// back, written the same way: blank gives back ReturnPercent of the materials, "none" nothing.
+/// back, written the same way: blank gives back ReturnPercent of the materials, "none" nothing. PowerUse is what it
+/// draws from the base's power while it cooks on electricity; FuelUse is how fast it burns fuel when it cooks on its
+/// fuel backup.
 /// </summary>
 public sealed record StoveSettings(
     int MaxIngredients,
@@ -25,7 +27,8 @@ public sealed record StoveSettings(
     int ShopPrice,
     int ShopStock,
     int ReturnPercent = MaterialList.DefaultReturnPercent,
-    string Returns = "");
+    string Returns = "",
+    int PowerUse = StoveRows.ElectricOvenPower);
 
 /// <summary>One stove the mod adds: its own ids, model and text, and the settings it starts with. Everything else is the Large Stove's.</summary>
 public sealed record StoveKind
