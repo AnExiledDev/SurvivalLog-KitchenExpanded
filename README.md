@@ -42,7 +42,7 @@ You can change all of this. Taking the stove down gives back about half of its m
 
 ## Works with other mods
 
-- **Cooking Hub** works with the stove. Before Cooking level 3, its queue still cooks one dish at a time on it. To make two, put the ingredients in the pot yourself. Cooking Hub sees the stove as electric, so it doesn't refuel it or start a cook on it while the power is out, even with the backup on. Start those from the stove's own screen.
+- **Cooking Hub** works with the stove. Before Cooking level 3, its queue still cooks one dish at a time on it. To make two, put the ingredients in the pot yourself. Cooking Hub 0.9.16 or newer can add fuel to the stove when its backup is on, and starts queued dishes on it while the power is out.
 - **Stacking** works with the stove too.
 
 ## Settings
