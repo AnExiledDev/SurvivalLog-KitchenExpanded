@@ -95,6 +95,10 @@ internal static unsafe class StovePower
         Show(id);
     }
 
+    public static bool HasBackupOn(long id) => Stove(id) != null && _backups?.IsOn(id) == true;
+
+    public static bool CanCook(long id) => Stove(id) is { } stove && StoveSource.Cooks(SourceOf(id, stove.Comp));
+
     // ===== Cooking =====
 
     private static void BeforeRunning(FsmArgs __0)

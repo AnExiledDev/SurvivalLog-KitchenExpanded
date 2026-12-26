@@ -19,7 +19,7 @@ public sealed class Plugin : BasePlugin
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.33.0";
+    private const string ToolkitVersion = ">=0.50.0";
 
     public override void Load()
     {

@@ -7,6 +7,8 @@
 - The cooking screen says whether the stove is running on electricity or fuel, and why it stopped when it has neither.
 - `FuelUse` is now how fast the fuel backup burns fuel.
 - Stoves you already placed become electric with the backup off. Fuel already in them stays, and you can take it out.
+- Fixed: the game could freeze for a moment the first time you placed the stove. Its model is now made while your save loads, so the first load after you start the game takes a little longer.
+- Needs Exiled's Toolkit 0.50.0 or newer.
 
 ## 0.1.2
 
