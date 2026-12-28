@@ -67,7 +67,7 @@ The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean,
 
 ## Requirements
 
-- Survival Log 1.2.25264.
+- Survival Log 1.3.25706.
 - BepInEx for Survival Log.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.51.0 or newer. Kitchen Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. The stove's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.
