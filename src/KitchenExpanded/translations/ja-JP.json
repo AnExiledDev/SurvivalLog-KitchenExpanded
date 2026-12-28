@@ -71,9 +71,9 @@
       "text": "停電中で、コンロに燃料がありません。"
     },
     "KitchenExpanded.Texts.Screen.TakeOut": {
-      "en": "Click to take it out.",
-      "zh": "点击取出。",
-      "text": "クリックで取り出します。"
+      "en": "Click a fuel to take it out.",
+      "zh": "点击燃料即可取出。",
+      "text": "燃料をクリックすると取り出せます。"
     },
     "KitchenExpanded.Texts.DyeColours.SageGreen": {
       "en": "Sage Green",

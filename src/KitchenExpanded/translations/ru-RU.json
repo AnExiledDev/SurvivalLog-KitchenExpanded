@@ -71,9 +71,9 @@
       "text": "Электричества нет, и в плите нет топлива."
     },
     "KitchenExpanded.Texts.Screen.TakeOut": {
-      "en": "Click to take it out.",
-      "zh": "点击取出。",
-      "text": "Нажмите, чтобы вынуть."
+      "en": "Click a fuel to take it out.",
+      "zh": "点击燃料即可取出。",
+      "text": "Нажмите на топливо, чтобы вынуть его."
     },
     "KitchenExpanded.Texts.DyeColours.SageGreen": {
       "en": "Sage Green",

@@ -3,7 +3,7 @@
 // backup switch, the line saying what it runs on now, and whether the first fuel slot can be taken out; null when the
 // screen is closed or open on another station. The cooking page hides its fuel part for a station that runs on power,
 // so it is shown again here, with the switch above the slots. Exiled's Toolkit's page API hands this script the page
-// and keeps its styles.
+// and keeps its styles, and its shared look (window.ExiledLook) draws the switch.
 (function () {
   if (window.__slkitchen) return;
 
@@ -20,13 +20,16 @@
   // the slots behind it while it can be taken out, since it is not burning.
   var CSS =
     'html.' + ON + ' .fuel-section{display:block!important}' +
-    '.slkx-backup{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text-dark)}' +
-    '.slkx-backup input{margin:2px 0 0;cursor:pointer;flex-shrink:0}' +
-    '.slkx-backup label{cursor:pointer;font-weight:bold;color:#fce1b6;white-space:nowrap}' +
-    '.slkx-text{display:flex;flex-direction:column;gap:2px;min-width:0}' +
-    '.slkx-line{opacity:0.75}' +
-    '.slkx-status{color:#fce1b6}' +
-    '.slkx-status.slkx-problem{color:var(--danger-red)}' +
+    '.slkx-backup{display:flex;align-items:center;gap:12px;margin-bottom:6px;padding:6px 10px;border-radius:6px;background:#2c251e;font-size:13px;line-height:1.35}' +
+    '.slkx-text{flex:1;min-width:0}' +
+    '.slkx-top{display:flex;flex-wrap:wrap;column-gap:14px}' +
+    '.slkx-name{color:#ece6da;font-weight:700;cursor:pointer}' +
+    '.slkx-line{color:#a9a196;font-size:12px}' +
+    '.slkx-line span:not(:empty){margin-right:8px}' +
+    '.slkx-status{display:flex;gap:7px;color:#74d162}' +
+    '.slkx-status::before{content:"";flex:none;width:8px;height:8px;margin-top:5px;border-radius:4px;background:currentColor}' +
+    '.slkx-status.slkx-fuel{color:#ffb02e}' +
+    '.slkx-status.slkx-problem{color:#ff8a78}' +
     '.fuel-slot.' + TAKE + '{cursor:pointer;border-color:rgba(251,176,52,0.5);box-shadow:inset 0 2px 6px rgba(0,0,0,0.8);' +
     'background:linear-gradient(to bottom,rgba(70,55,40,0.9),rgba(45,35,25,0.9))}' +
     '.fuel-slot.' + TAKE + ':hover{filter:brightness(1.25);border-color:var(--warm-gold)}' +
@@ -54,7 +57,7 @@
 
     if (!section || !zone) return;
 
-    fillRow(doc, ownRow(doc, section, zone));
+    fillRow(ownRow(doc, section, zone));
 
     if (slot) fixFirstSlot(doc, slot);
   }
@@ -71,37 +74,48 @@
 
     if (row) return row;
 
-    row = doc.createElement('div');
-    row.className = 'slkx-backup';
-    row.innerHTML =
-      '<input type="checkbox" id="slkxBackup">' +
-      '<div class="slkx-text"><label for="slkxBackup"></label><span class="slkx-line"></span><span class="slkx-status"></span></div>';
+    var look = window.ExiledLook;
+
+    look.dress(doc);
+    row = look.el(doc, 'div', 'slkx-backup');
+    row.appendChild(look.el(doc, 'button', 'ex-sw')).type = 'button';
+
+    var text = row.appendChild(look.el(doc, 'div', 'slkx-text'));
+
+    var top = text.appendChild(look.el(doc, 'div', 'slkx-top'));
+    var line = text.appendChild(look.el(doc, 'div', 'slkx-line'));
+
+    row.__slkx = {
+      name: top.appendChild(look.el(doc, 'div', 'slkx-name')),
+      status: top.appendChild(look.el(doc, 'div', 'slkx-status')),
+      line: line.appendChild(look.el(doc, 'span')),
+      tip: line.appendChild(look.el(doc, 'span')),
+    };
     section.insertBefore(row, zone);
-    row.querySelector('input').addEventListener('change', function (e) {
-      if (state) etk.send(BACKUP, state.id + '|' + (e.target.checked ? 'on' : 'off'));
+    row.addEventListener('click', function (e) {
+      if (state && (e.target.className === 'slkx-name' || e.target.tagName === 'BUTTON')) etk.send(BACKUP, state.id + '|' + (state.on ? 'off' : 'on'));
     });
 
     return row;
   }
 
-  function fillRow(doc, row) {
-    var box = row.querySelector('input');
-    var status = row.querySelector('.slkx-status');
+  function fillRow(row) {
+    var look = window.ExiledLook;
+    var parts = row.__slkx;
 
-    if (box.checked !== state.on) box.checked = state.on;
-
-    setText(row.querySelector('label'), state.label);
-    setText(row.querySelector('.slkx-line'), state.line);
-    setText(status, state.status);
-    status.classList.toggle('slkx-problem', !!state.problem);
+    look.cls(row.firstChild, 'ex-sw' + (state.on ? ' on' : ''));
+    look.text(parts.name, state.label);
+    look.text(parts.status, state.status);
+    look.cls(parts.status, 'slkx-status' + (state.problem ? ' slkx-problem' : state.fuel ? ' slkx-fuel' : ''));
+    // A problem line already says what to do, and the Cooking Hub's screen is short on room here.
+    look.text(parts.line, state.problem ? '' : state.line);
+    look.text(parts.tip, state.take ? state.tip : '');
   }
 
   // The page only lets the player take out the slots behind the first, since on a fuel stove the first is burning.
   // Taking out slot 0 goes through the same message the page sends for the others.
   function fixFirstSlot(doc, slot) {
     slot.classList.toggle(TAKE, !!state.take);
-
-    if (slot.title !== (state.take ? state.tip : '')) slot.title = state.take ? state.tip : '';
 
     if (slot.__slkxClick) return;
 
@@ -113,10 +127,6 @@
 
       core.UnitySendEvent('FUEL_RETURN', { slotIndex: 0 });
     });
-  }
-
-  function setText(node, text) {
-    if (node && node.textContent !== text) node.textContent = text;
   }
 
   function set(next) {

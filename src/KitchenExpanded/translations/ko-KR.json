@@ -71,9 +71,9 @@
       "text": "정전이고 화로에 연료가 없습니다."
     },
     "KitchenExpanded.Texts.Screen.TakeOut": {
-      "en": "Click to take it out.",
-      "zh": "点击取出。",
-      "text": "클릭하면 꺼냅니다."
+      "en": "Click a fuel to take it out.",
+      "zh": "点击燃料即可取出。",
+      "text": "연료를 클릭하면 꺼냅니다."
     },
     "KitchenExpanded.Texts.DyeColours.SageGreen": {
       "en": "Sage Green",

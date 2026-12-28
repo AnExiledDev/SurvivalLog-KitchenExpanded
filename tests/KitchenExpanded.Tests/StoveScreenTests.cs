@@ -37,6 +37,17 @@ public class StoveScreenTests
         Assert.Equal(isProblem, Read(new StoveScreen(5, false, source, false)).GetProperty("problem").GetBoolean());
     }
 
+    // The page colours the line orange while the stove burns fuel.
+    [Theory]
+    [InlineData(Source.Electric, false)]
+    [InlineData(Source.Fuel, true)]
+    [InlineData(Source.PausedNoPower, false)]
+    [InlineData(Source.PausedNoFuel, false)]
+    public void ThePageKnowsWhenItRunsOnFuel(Source source, bool isFuel)
+    {
+        Assert.Equal(isFuel, Read(new StoveScreen(5, true, source, false)).GetProperty("fuel").GetBoolean());
+    }
+
     // Each state says something different, so the player can tell what the stove runs on and why it stopped.
     [Fact]
     public void EveryStateHasItsOwnLine()

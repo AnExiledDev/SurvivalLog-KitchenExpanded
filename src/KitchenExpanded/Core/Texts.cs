@@ -42,8 +42,8 @@ public static class Texts
         /// <summary>The short text when a cook can't start: backup on, no power, no fuel.</summary>
         public static readonly Phrase StartNoFuel = new("The power is out and the stove has no fuel.", "停电了，灶台里也没有燃料。");
 
-        /// <summary>The tip on a fuel the stove is not burning, which can be taken out.</summary>
-        public static readonly Phrase TakeOut = new("Click to take it out.", "点击取出。");
+        /// <summary>Shown while the stove burns no fuel, so every fuel in it can be taken out.</summary>
+        public static readonly Phrase TakeOut = new("Click a fuel to take it out.", "点击燃料即可取出。");
     }
 
     /// <summary>The game's eight dye colours, as its coloured packages name them.</summary>

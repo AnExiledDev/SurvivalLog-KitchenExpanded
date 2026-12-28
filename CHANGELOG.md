@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- The fuel backup part of the cooking screen has a new look: an on/off switch, with a green, orange or red line that says what the stove runs on.
+- It now tells you that you can click a fuel to take it out.
+- Needs Exiled's Toolkit 0.51.0 or newer.
+
 ## 0.2.0
 
 - The Professional Stove now runs on electricity. It draws 40 power while it cooks and burns no fuel. The new `PowerUse` setting changes how much it draws.

@@ -32,7 +32,7 @@ internal static class StovePage
     public static void Start(Action<string> log, Action<string> warn)
     {
         _warn = warn;
-        _page = new WebPage(typeof(StovePage).Assembly, ScriptResource, Handle, NoScriptMessage, log);
+        _page = new WebPage(typeof(StovePage).Assembly, ScriptResource, Handle, NoScriptMessage, log) { ToolkitScripts = new[] { WebPage.Look } };
 
         PageInbox.Listen(NoScriptMessage, _ => Install());
         PageInbox.Listen(BackupMessage, OnBackupFlipped);

@@ -27,6 +27,7 @@ public sealed record StoveScreen(long Id, bool IsBackupOn, Source Source, bool C
         json.Append(",\"on\":").Append(IsBackupOn ? "true" : "false");
         json.Append(",\"take\":").Append(CanTakeFirst ? "true" : "false");
         json.Append(",\"problem\":").Append(StoveSource.Cooks(Source) ? "false" : "true");
+        json.Append(",\"fuel\":").Append(Source == Source.Fuel ? "true" : "false");
         json.Append(",\"label\":");
         AppendString(json, Texts.Screen.BackupLabel.Pick(isChinese));
         json.Append(",\"line\":");
