@@ -5,6 +5,7 @@
 - The fuel backup part of the cooking screen has a new look: an on/off switch, with a green, orange or red line that says what the stove runs on.
 - It now tells you that you can click a fuel to take it out.
 - Needs Exiled's Toolkit 0.51.0 or newer.
+- `UninstallPrep` now also covers stoves in the neighbor's basket and stoves still waiting at the beacon.
 - Made for Survival Log 1.3.25706.
 
 ## 0.2.0
