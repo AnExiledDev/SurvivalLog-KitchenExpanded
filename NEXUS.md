@@ -1,5 +1,5 @@
 Name: Kitchen Expanded
-Summary: Adds the Professional Stove, an electric restaurant stove with a fuel backup for power outages. It holds 10 ingredients, cooks faster than any other stove and makes two dishes at once, even before Cooking level 3. Flames, steam and the fan move while it cooks. Dye it in 8 colors. Craft or buy it. The numbers are settings, and one makes removal safe.
+Summary: Adds the Professional Stove, an electric restaurant stove with fuel backup for power outages. It holds 10 ingredients, cooks faster than any other stove and makes two dishes at once, even before Cooking level 3. Flames, steam and the fan move while it cooks. Dye it in 8 colors. Craft or buy it. The numbers are settings, and one makes removal safe.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
@@ -30,7 +30,7 @@ Kitchen Expanded adds the Professional Stove to Survival Log, a big electric sto
 [/list]
 
 [size=5]Works with Cooking Hub and Stacking[/size]
-Before Cooking level 3, Cooking Hub's queue still cooks one dish at a time on this stove. To make two, put the ingredients in the pot yourself. Cooking Hub 0.9.16 or newer can add fuel to the stove when its backup is on, and starts queued dishes on it while the power is out.
+Before Cooking level 3, Cooking Hub's queue still cooks one dish at a time on this stove. To make two, put the ingredients in the pot yourself. Cooking Hub 0.9.16 or newer can add fuel to the stove when its backup is on, and starts queued dishes on it while the power is out. Stacking works with the stove too.
 
 [center][img]https://sldb.core-directive.com/img/mods-banner.jpg[/img]
 [size=4][url=https://www.nexusmods.com/survivallog/mods/73]Get Mod Manager[/url] to set up all your mods in game  |  [url=https://sldb.core-directive.com/en/]Open the Survival Log wiki[/url] for items, recipes and maps[/size][/center]
@@ -91,7 +91,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-KitchenEx
 [/list]
 
 [size=5]可与 Cooking Hub 和 Stacking 一起使用[/size]
-烹饪等级不到 3 级时，Cooking Hub 的队列在这台灶上一次仍只做一道菜。想做两道，请自己把食材放进锅里。打开备用燃料后，Cooking Hub 0.9.16 或更新版本可以给灶台补充燃料，停电时也会照常开始队列里的菜。
+烹饪等级不到 3 级时，Cooking Hub 的队列在这台灶上一次仍只做一道菜。想做两道，请自己把食材放进锅里。打开备用燃料后，Cooking Hub 0.9.16 或更新版本可以给灶台补充燃料，停电时也会照常开始队列里的菜。Stacking 也能用在这台灶上。
 
 [url=https://www.nexusmods.com/survivallog/mods/73]获取 Mod Manager[/url]，在游戏里设置所有模组。[url=https://sldb.core-directive.com/zh/]打开 Survival Log 维基[/url]，物品、配方、地图一查就有。
 
