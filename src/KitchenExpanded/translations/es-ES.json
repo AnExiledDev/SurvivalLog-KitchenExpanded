@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "KitchenExpanded.Texts.Package": {
+      "en": "{0} Package",
+      "zh": "{0}包裹",
+      "text": "Paquete: {0}"
+    },
+    "KitchenExpanded.Texts.DyedPackage": {
+      "en": "{0} {1} Package",
+      "zh": "{0}{1}包裹",
+      "text": "Paquete: {1} ({0})"
+    },
+    "KitchenExpanded.Texts.Unpack": {
+      "en": "Unpack {0}",
+      "zh": "拆封 {0}",
+      "text": "Abrir paquete: {0}"
+    },
+    "KitchenExpanded.Texts.Unpacking": {
+      "en": "Unpacking {0}...",
+      "zh": "拆封 {0}中…",
+      "text": "Abriendo paquete: {0}..."
+    },
+    "KitchenExpanded.Texts.Professional.Name": {
+      "en": "Professional Stove",
+      "zh": "商用灶台",
+      "text": "Cocina profesional"
+    },
+    "KitchenExpanded.Texts.Professional.Description": {
+      "en": "A big electric restaurant stove with two ovens, a griddle and a hood. Holds more ingredients, cooks faster and can make several dishes at once. Turn on its fuel backup and it burns fuel when the power is out.",
+      "zh": "餐馆后厨用的大电灶台，带两个烤箱、一块铁板和抽油烟机。能放更多食材，做饭更快，还能一次做好几道菜。打开备用燃料后，停电时会烧燃料。",
+      "text": "Una gran cocina eléctrica de restaurante con dos hornos, plancha y campana. Admite más ingredientes, cocina más rápido y puede preparar varios platos a la vez. Activa su combustible de reserva y quemará combustible cuando se vaya la luz."
+    },
+    "KitchenExpanded.Texts.Screen.BackupLabel": {
+      "en": "Fuel backup",
+      "zh": "备用燃料",
+      "text": "Combustible de reserva"
+    },
+    "KitchenExpanded.Texts.Screen.BackupLine": {
+      "en": "Burns the fuel below when the power is out.",
+      "zh": "停电时烧下面的燃料。",
+      "text": "Quema el combustible de abajo cuando no hay electricidad."
+    },
+    "KitchenExpanded.Texts.Screen.UsingPower": {
+      "en": "Runs on electricity.",
+      "zh": "正在用电。",
+      "text": "Funciona con electricidad."
+    },
+    "KitchenExpanded.Texts.Screen.UsingFuel": {
+      "en": "The power is out. Runs on fuel.",
+      "zh": "停电了，正在烧燃料。",
+      "text": "No hay electricidad. Funciona con combustible."
+    },
+    "KitchenExpanded.Texts.Screen.NoPower": {
+      "en": "The power is out. Turn on fuel backup to cook with fuel.",
+      "zh": "停电了。打开备用燃料就能烧燃料做饭。",
+      "text": "No hay electricidad. Activa el combustible de reserva para cocinar con combustible."
+    },
+    "KitchenExpanded.Texts.Screen.NoFuel": {
+      "en": "The power is out and there is no fuel. Add fuel to cook.",
+      "zh": "停电了，也没有燃料。加燃料才能做饭。",
+      "text": "No hay electricidad ni combustible. Añade combustible para cocinar."
+    },
+    "KitchenExpanded.Texts.Screen.StartNoFuel": {
+      "en": "The power is out and the stove has no fuel.",
+      "zh": "停电了，灶台里也没有燃料。",
+      "text": "No hay electricidad y la cocina no tiene combustible."
+    },
+    "KitchenExpanded.Texts.Screen.TakeOut": {
+      "en": "Click a fuel to take it out.",
+      "zh": "点击燃料即可取出。",
+      "text": "Haz clic en un combustible para sacarlo."
+    },
+    "KitchenExpanded.Texts.DyeColours.SageGreen": {
+      "en": "Sage Green",
+      "zh": "鼠尾草绿",
+      "text": "Verde salvia"
+    },
+    "KitchenExpanded.Texts.DyeColours.Terracotta": {
+      "en": "Terracotta",
+      "zh": "陶土橙",
+      "text": "Terracota"
+    },
+    "KitchenExpanded.Texts.DyeColours.CreamYellow": {
+      "en": "Cream Yellow",
+      "zh": "奶油黄",
+      "text": "Amarillo crema"
+    },
+    "KitchenExpanded.Texts.DyeColours.DuskBlue": {
+      "en": "Dusk Blue",
+      "zh": "暮蓝",
+      "text": "Azul crepúsculo"
+    },
+    "KitchenExpanded.Texts.DyeColours.CherryBlossom": {
+      "en": "Cherry Blossom",
+      "zh": "樱花粉",
+      "text": "Rosa cerezo"
+    },
+    "KitchenExpanded.Texts.DyeColours.OatWhite": {
+      "en": "Oat White",
+      "zh": "燕麦白",
+      "text": "Blanco avena"
+    },
+    "KitchenExpanded.Texts.DyeColours.MistPurple": {
+      "en": "Mist Purple",
+      "zh": "雾紫",
+      "text": "Violeta bruma"
+    },
+    "KitchenExpanded.Texts.DyeColours.OchreRed": {
+      "en": "Ochre Red",
+      "zh": "赭红",
+      "text": "Rojo ocre"
+    },
+    "KitchenExpanded.Texts.ListProblems.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "no incluye ningún material"
+    },
+    "KitchenExpanded.Texts.ListProblems.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "«{0}» no está escrito como id de objeto:cantidad"
+    },
+    "KitchenExpanded.Texts.ListProblems.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "«{0}» necesita un id de objeto mayor que 0 y una cantidad de 1 a {1}"
+    },
+    "KitchenExpanded.Texts.ListProblems.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "el objeto {0} aparece {1} veces, más de {2}"
+    },
+    "KitchenExpanded.Texts.ListProblems.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "incluye {0} materiales distintos, más de los {1} que puede mostrar una receta"
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.Empty": {
+      "en": "The list is empty, so the stove keeps its default materials.",
+      "zh": "材料清单是空的，这台灶会改用默认材料。",
+      "text": "La lista está vacía, así que la cocina conserva sus materiales predeterminados."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so the stove keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这台灶会改用默认材料。",
+      "text": "No se puede leer la lista ({0}), así que la cocina conserva sus materiales predeterminados."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so the stove keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这台灶会改用默认材料。",
+      "text": "El juego no tiene ningún objeto {0}, así que la cocina conserva sus materiales predeterminados."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.Dye": {
+      "en": "A dye cannot be one of the materials: picking a color adds one when crafting, so the stove keeps its default materials.",
+      "zh": "染料不能作为材料：制作时选颜色会自动加上一份。这台灶会改用默认材料。",
+      "text": "Un tinte no puede ser uno de los materiales: al elegir un color se añade uno durante la fabricación, así que la cocina conserva sus materiales predeterminados."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.RecipeUses": {
+      "en": "The game's {0} recipe takes exactly these materials. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "游戏里{0}的配方用的正是这些材料。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "La receta del juego «{0}» lleva exactamente estos materiales. Dos recetas no pueden llevar los mismos materiales, así que esta cocina conserva los predeterminados."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.SomeRecipeUses": {
+      "en": "A recipe the game already has takes exactly these materials. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "游戏里已有配方用的正是这些材料。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "Una receta que ya está en el juego lleva exactamente estos materiales. Dos recetas no pueden llevar los mismos materiales, así que esta cocina conserva los predeterminados."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.OtherDefault": {
+      "en": "These are the {0}'s default materials, which it keeps in case its own list cannot be used. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "这是{0}的默认材料，要留给它备用。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "Estos son los materiales predeterminados de «{0}», que se reservan por si su propia lista no se puede usar. Dos recetas no pueden llevar los mismos materiales, así que esta cocina conserva los predeterminados."
+    },
+    "KitchenExpanded.Texts.MaterialsNotes.OtherUses": {
+      "en": "The {0} already takes exactly these materials. Two recipes cannot take the same materials, so this stove keeps its default materials.",
+      "zh": "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这台灶会改用默认材料。",
+      "text": "«{0}» ya lleva exactamente estos materiales. Dos recetas no pueden llevar los mismos materiales, así que esta cocina conserva los predeterminados."
+    },
+    "KitchenExpanded.Texts.ReturnsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so taking the stove down gives back its Return percent share.",
+      "zh": "这份清单无法读取（{0}），拆除时改按「Return percent」返还。",
+      "text": "No se puede leer la lista ({0}), así que al desmontar la cocina se devuelve la parte que marca «Return percent»."
+    },
+    "KitchenExpanded.Texts.ReturnsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so taking the stove down gives back its Return percent share.",
+      "zh": "游戏里没有物品 {0}，拆除时改按「Return percent」返还。",
+      "text": "El juego no tiene ningún objeto {0}, así que al desmontar la cocina se devuelve la parte que marca «Return percent»."
+    },
+    "KitchenExpanded.Texts.ReturnsNotes.Blank": {
+      "en": "Follows Return percent: {0}% of the materials.",
+      "zh": "按「Return percent」返还材料的 {0}%。",
+      "text": "Sigue «Return percent»: {0}% de los materiales."
+    },
+    "KitchenExpanded.about.Name": {
+      "en": "Kitchen Expanded",
+      "zh": "厨房扩展",
+      "text": "Kitchen Expanded"
+    },
+    "KitchenExpanded.about.Description": {
+      "en": "Adds a professional electric stove with a fuel backup for power outages. It holds more ingredients, cooks faster and makes several dishes at once.",
+      "zh": "新增一台商用电灶台，停电时可以改烧燃料。能放更多食材，做饭更快，还能一次做好几道菜。",
+      "text": "Añade una cocina eléctrica profesional con combustible de reserva para los cortes de luz. Admite más ingredientes, cocina más rápido y prepara varios platos a la vez."
+    },
+    "KitchenExpanded.config.Dismantle.ReturnPercent": {
+      "en": "How much of its materials a stove gives back when you take it down, as a percent of its recipe. 50 is about half, like other furniture in the game. 0 gives nothing back and 100 gives back everything. The total is rounded down, but it is always at least one item unless this is 0. A stove whose Returns list is filled in gives back that list instead.",
+      "zh": "拆除灶台时返还多少材料，按配方的百分比计。50 约为一半，和普通家具一样。0 什么都不返还，100 全部返还。总数向下取整，但只要不是 0，至少返还一件。填了 Returns 清单的灶台按清单返还。",
+      "text": "Qué parte de sus materiales devuelve una cocina al desmontarla, como porcentaje de su receta. 50 es más o menos la mitad, como otros muebles del juego. Con 0 no se devuelve nada y con 100 se devuelve todo. El total se redondea hacia abajo, pero siempre es al menos un objeto salvo que esto sea 0. Una cocina con la lista Returns rellenada devuelve lo que diga esa lista."
+    },
+    "KitchenExpanded.config.ProfessionalStove.MaxIngredients": {
+      "en": "How many ingredients the Professional Stove holds at once. The game's stoves hold 5. Large foods can fill the pot's space before you reach the number.",
+      "zh": "商用灶台一次最多放多少份食材。游戏里的灶台最多 5 份。食材太大时，可能还没到这个数，锅里的格子就先满了。",
+      "text": "Cuántos ingredientes admite a la vez la cocina profesional. Las cocinas del juego admiten 5. Los alimentos grandes pueden llenar el espacio de la olla antes de que llegues a ese número."
+    },
+    "KitchenExpanded.config.ProfessionalStove.CookSpeed": {
+      "en": "How fast the Professional Stove cooks. The Large Stove is 1.2, and 2 cooks twice as fast as 1. Applies from the next pot.",
+      "zh": "商用灶台的烹饪速度。大型燃气灶是 1.2，2 比 1 快一倍。从下一锅开始生效。",
+      "text": "A qué velocidad cocina la cocina profesional. La cocina de gas grande tiene 1.2, y con 2 se cocina el doble de rápido que con 1. Se aplica a partir de la siguiente olla."
+    },
+    "KitchenExpanded.config.ProfessionalStove.QualityBonus": {
+      "en": "How much the Professional Stove adds to the quality of what it cooks. The Large Stove adds 5.",
+      "zh": "商用灶台做出的菜增加多少品质。大型燃气灶增加 5。",
+      "text": "Cuánto suma la cocina profesional a la calidad de lo que cocina. La cocina de gas grande suma 5."
+    },
+    "KitchenExpanded.config.ProfessionalStove.PowerUse": {
+      "en": "How much power the Professional Stove draws while it cooks on electricity. The Electric Oven draws 40, the most of any electric cooker in the game. 0 draws nothing, but the stove still needs the power on.",
+      "zh": "商用灶台用电烹饪时的耗电量。电烤箱是 40，是游戏里耗电最多的烹饪电器。0 表示不耗电，但仍然要有电才能用。",
+      "text": "Cuánta electricidad consume la cocina profesional mientras cocina con electricidad. El horno eléctrico consume 40, más que cualquier otro aparato eléctrico para cocinar del juego. Con 0 no consume nada, pero la cocina sigue necesitando que haya electricidad."
+    },
+    "KitchenExpanded.config.ProfessionalStove.FuelUse": {
+      "en": "How fast the Professional Stove burns fuel when its fuel backup is on and the power is out. The Large Stove is 0.45. 0 burns nothing, but there still has to be fuel in the stove.",
+      "zh": "商用灶台打开备用燃料后，停电时消耗燃料的速度。大型燃气灶是 0.45。0 表示不消耗，但灶里仍然要有燃料。",
+      "text": "A qué ritmo quema combustible la cocina profesional cuando su combustible de reserva está activado y no hay electricidad. La cocina de gas grande tiene 0.45. Con 0 no quema nada, pero tiene que haber combustible en la cocina."
+    },
+    "KitchenExpanded.config.ProfessionalStove.DishesAtOnce": {
+      "en": "How many different dishes the Professional Stove can make in one go before Cooking level 3. From level 3 the game lets every stove make as many as the ingredients allow. 1 makes it work like any other stove.",
+      "zh": "烹饪等级不到 3 级时，商用灶台一次最多能做几道不同的菜。到 3 级后，游戏里所有灶台都能按食材做出多道菜。1 表示和普通灶台一样。",
+      "text": "Cuántos platos distintos puede preparar la cocina profesional de una vez antes del nivel 3 de Cocina. A partir del nivel 3, el juego deja que todas las cocinas preparen tantos como permitan los ingredientes. Con 1 funciona como cualquier otra cocina."
+    },
+    "KitchenExpanded.config.ProfessionalStove.CookSideBySide": {
+      "en": "When the Professional Stove makes several dishes, they cook at the same time, so the pot takes as long as the slowest dish. Turn this off to add up the time of every dish, like the game's stoves do. Applies from the next pot.",
+      "zh": "商用灶台一次做多道菜时，所有菜同时烹饪，总时间等于最慢的那道菜。关闭后会把每道菜的时间加起来，和游戏里的灶台一样。从下一锅开始生效。",
+      "text": "Cuando la cocina profesional prepara varios platos, se cocinan al mismo tiempo, así que la olla tarda lo mismo que el plato más lento. Desactívalo para sumar el tiempo de todos los platos, como hacen las cocinas del juego. Se aplica a partir de la siguiente olla."
+    },
+    "KitchenExpanded.config.ProfessionalStove.Returns": {
+      "en": "What a Professional Stove gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). none gives nothing back. A list gives back exactly what it names, and it can name any items. Up to 7 different items, up to 99 of each. If the list cannot be read or names an item that does not exist, the stove gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除商用灶台时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 none 什么都不返还。写清单就照清单返还，可以是任何物品。最多 7 种物品，每种最多 99 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "Lo que devuelve una cocina profesional al desmontarla, escrito igual que Materials. Si se deja en blanco, devuelve la parte de sus materiales que marca ReturnPercent (en Dismantle). Con none no devuelve nada. Una lista devuelve exactamente lo que indica, y puede incluir cualquier objeto. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista no se puede leer o incluye un objeto que no existe, la cocina devuelve la parte de ReturnPercent y LogOutput.log explica por qué."
+    },
+    "KitchenExpanded.config.ProfessionalStove.CraftLevel": {
+      "en": "The Production level you need to craft the Professional Stove. Its recipe shows at the workbench once you reach it.",
+      "zh": "制作商用灶台需要的生产等级。达到后配方就会出现在工作台。",
+      "text": "El nivel de Producción que necesitas para fabricar la cocina profesional. Su receta aparece en el banco de trabajo cuando lo alcanzas."
+    },
+    "KitchenExpanded.config.ProfessionalStove.ShopPrice": {
+      "en": "What the furniture shops ask for a Professional Stove before the disaster. The Large Stove costs 80 there.",
+      "zh": "灾难前家具店卖商用灶台的价格。大型燃气灶在那里卖 80。",
+      "text": "Lo que piden las tiendas de muebles por una cocina profesional antes del desastre. Allí la cocina de gas grande cuesta 80."
+    },
+    "KitchenExpanded.config.ProfessionalStove.ShopStock": {
+      "en": "How many Professional Stoves each furniture shop has for sale before the disaster. These are the shops that sell the Large Stove. 0 takes them off the shelves. If a shop already has more than this, its stock drops to this number. Stoves you already bought stay yours.",
+      "zh": "灾难前每家家具店有几台商用灶台出售，也就是出售大型燃气灶的那些商店。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas cocinas profesionales tiene a la venta cada tienda de muebles antes del desastre. Son las tiendas que venden la cocina de gas grande. Con 0 se retiran de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Las cocinas que ya compraste siguen siendo tuyas."
+    },
+    "KitchenExpanded.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Kitchen Expanded, then load your save. Every Professional Stove Package becomes a Large Stove Package, in your bags, in storage, on the floor and anywhere else in the save, and the shops stop selling the stove. Stoves you have placed or packed up are always saved as Large Stoves, so they are already safe. Then save the game, quit, and remove KitchenExpanded.dll. LogOutput.log lists what was changed. Turning this off again does not change the packages back.",
+      "zh": "移除厨房扩展模组之前请先打开此项，然后读取存档。背包、储物、地上以及存档里其他地方的商用灶台包裹都会变成大型燃气灶包裹，商店也不再出售商用灶台。已摆放和已打包的商用灶台本来就按大型燃气灶保存，不受影响。然后存档、退出游戏，再删除 KitchenExpanded.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Activa esto antes de quitar Kitchen Expanded y luego carga tu partida. Cada paquete de cocina profesional se convierte en un paquete de cocina de gas grande, en tus mochilas, en el almacenamiento, en el suelo y en cualquier otro lugar de la partida, y las tiendas dejan de vender la cocina. Las cocinas que colocaste o empaquetaste siempre se guardan como cocinas de gas grandes, así que ya están a salvo. Después guarda la partida, sal del juego y elimina KitchenExpanded.dll. LogOutput.log muestra lo que se cambió. Volver a desactivar esto no recupera los paquetes anteriores."
+    },
+    "KitchenExpanded.config.ProfessionalStove.Materials": {
+      "en": "What crafting a Professional Stove Package takes, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作商用灶台包裹所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que hace falta para fabricar un paquete de cocina profesional, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si el juego no puede usar la lista (un objeto desconocido, un tinte o los mismos materiales que otra receta), se usa la predeterminada y LogOutput.log explica por qué."
+    }
+  }
+}

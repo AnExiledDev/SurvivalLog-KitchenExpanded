@@ -5,8 +5,8 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/3-remove-with-care.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
-[url=https://sldb.core-directive.com/mods/kitchen-expanded/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 모드 페이지와 설치 가이드 / 日本語のMODページと導入ガイド / Страница мода и гайд по установке на русском / Page du mod et guide d'installation en français[/url]
+[img]https://sldb.core-directive.com/media/steam/languages-7.png?v=1[/img]
+[url=https://sldb.core-directive.com/mods/kitchen-expanded/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 모드 페이지와 설치 가이드 / 日本語のMODページと導入ガイド / Страница мода и гайд по установке на русском / Page du mod et guide d'installation en français / Página del mod y guía de instalación en español[/url]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -27,7 +27,7 @@ Kitchen Expanded adds the Professional Stove, a big electric stove from a restau
 [*][b]It moves while it cooks:[/b] The burners light, the pots steam and the hood fan spins. A timer on the stove shows the time left.[/*]
 [*][b]Craft, buy or dye it:[/b] Craft it at the workbench at Production level 4, or buy it in furniture shops before the disaster. It comes in the game's 8 colors.[/*]
 [*][b]Fully configurable:[/b] Ingredients, speed, quality bonus, power, fuel, dishes, materials, refunds, Production level, shop price and stock.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The stove's name and description follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The stove's name and description follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -65,7 +65,7 @@ For bugs, send BepInEx\LogOutput.log.
 [*][b]做饭时会动：[/b]炉火点燃，锅里冒蒸汽，排风扇转起来。灶台上的计时器显示剩余时间。[/*]
 [*][b]制作、购买或染色：[/b]生产等级 4 可在工作台制作，灾难前也能在家具店买到。有游戏里的 8 种颜色。[/*]
 [*][b]全部可调：[/b]食材数量、速度、品质加成、耗电、燃料、菜数、材料、拆除返还、生产等级、商店价格和库存都能设置。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。灶台的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
+[*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。灶台的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

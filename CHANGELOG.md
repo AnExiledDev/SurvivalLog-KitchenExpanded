@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.2.1
 
 - The fuel backup part of the cooking screen has a new look: an on/off switch, with a green, orange or red line that says what the stove runs on.
