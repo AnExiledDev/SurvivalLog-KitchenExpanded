@@ -67,6 +67,8 @@ internal static class StoveModel
 
         foreach (var look in Looks) look.Build = ModelBuilds.Add("Kitchen Expanded", look.Name, () => Template(look));
 
+        foreach (var kind in StoveRows.All) ChristmasLooks.Add("Kitchen Expanded", kind.Name, kind.Ids.Furniture, kind.ResName, () => Resource(kind.ModelFile.Replace(".glb", "_Xmas.glb")));
+
         hooks.Patch(typeof(StoveModel), typeof(BattleResource), "LoadOfficialPrefab", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
         hooks.Patch(typeof(StoveModel), typeof(PreLoaderDataExtension), "AddChild", prefix: nameof(SkipPreloadingOurModel), consequence: ifMissed);
     }
