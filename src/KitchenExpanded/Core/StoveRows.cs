@@ -129,6 +129,14 @@ public static class StoveRows
         return null;
     }
 
+    /// <summary>
+    /// Whether a furniture save is one of the stoves, standing or packed, from its ids alone. The save hooks run for
+    /// every furniture in the game, so they check this before reading the rest of the save. It says yes to exactly the
+    /// saves <see cref="SaveTwin.ToStock"/> can change.
+    /// </summary>
+    public static bool HasStove(int agentConfigId, bool isBagFurniture, int bagFurnitureConfigId) =>
+        OfFurniture(agentConfigId) != null || (isBagFurniture && OfFurniture(bagFurnitureConfigId) != null);
+
     /// <summary>The key the game files a recipe under: its materials, sorted.</summary>
     public static string MaterialKey(IEnumerable<int> materials) => string.Join(",", materials.OrderBy(id => id));
 

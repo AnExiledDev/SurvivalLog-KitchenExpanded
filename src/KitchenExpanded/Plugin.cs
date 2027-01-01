@@ -15,7 +15,7 @@ namespace KitchenExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.kitchenexpanded";
-    private const string Version = "0.3.0";
+    private const string Version = "0.3.1";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";

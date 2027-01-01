@@ -189,4 +189,42 @@ public class SaveTwinTests
 
         Assert.Equal(kind.SaveMarker + "b", save.Name);
     }
+
+    // The save hook skips a save on the ids alone, so every stove must still be found, standing or packed.
+    [Fact]
+    public void TheIdCheckFindsEveryStoveStandingOrPacked()
+    {
+        foreach (var kind in Kinds)
+        {
+            Assert.True(StoveRows.HasStove(kind.Ids.Furniture, false, 0));
+            Assert.True(StoveRows.HasStove(7, true, kind.Ids.Furniture));
+        }
+    }
+
+    // Whatever the id check skips must be something the swap would have left alone anyway.
+    [Fact]
+    public void WhatTheIdCheckSkipsTheSwapLeavesAlone()
+    {
+        var ids = new List<int> { 0, 7, StoveRows.LargeGas.Furniture };
+
+        foreach (var kind in Kinds) ids.AddRange(new[] { kind.Ids.Furniture, kind.Stock.Furniture, kind.Ids.Item, kind.Ids.Cook });
+
+        foreach (var agent in ids)
+            foreach (var isBag in new[] { false, true })
+                foreach (var bag in ids)
+                {
+                    if (StoveRows.HasStove(agent, isBag, bag)) continue;
+
+                    var save = new SaveTwin.Fields { AgentConfigId = agent, IsBagFurniture = isBag, BagFurnitureConfigId = bag };
+
+                    Assert.False(SaveTwin.ToStock(ref save, Kinds));
+                }
+    }
+
+    // A stove id sitting in the packed field of a save that is not packed is not a stove.
+    [Fact]
+    public void APackedIdOnAnUnpackedSaveIsNotAStove()
+    {
+        Assert.False(StoveRows.HasStove(StoveRows.LargeGas.Furniture, false, StoveRows.Professional.Ids.Furniture));
+    }
 }

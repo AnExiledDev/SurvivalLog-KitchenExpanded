@@ -41,6 +41,10 @@ internal static class SavePatches
         {
             if (__0 == null) return;
 
+            // This runs for every furniture on every save, so anything that is not a stove stops here, before the
+            // name and the rest are read.
+            if (!StoveRows.HasStove(__0.AgentConfigId, __0.IsBagFurniture, __0.BagFurnitureConfigId)) return;
+
             var fields = Read(__0);
 
             // Uninstall prep saves every stove with its backup off, so the marker holds only what a Large Stove needs.
